@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8a04a'/%3E%3Cpath d='M7 9h18v17H7zM7 14h18M12 6v5M20 6v5' fill='none' stroke='%23161514' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Yönetim Paneli</title>
+<meta name="claude:search" content="Kuaför ve güzellik salonu yöneticisi için şifreli panel. Bütün şubelerin randevuları, izin günleri, molalar ve usta şifreleri buradan yönetilir.">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css"></head><body>
+<header><div class="in"><h1 id="ad">Yönetim Paneli</h1><button id="cik" hidden>Çıkış</button></div></header>
+<main class="in">
+<p class="not" id="den" hidden></p>
+<form id="gir"><h2>Giriş</h2><div id="sec" class="s" style="margin:14px 0" hidden><button type="button" data-d="Efebey">Efebey ile Dene</button><button type="button" data-d="Şehrazat Beauty">Şehrazat ile Dene</button></div>
+<div id="sf"><label style="margin:14px 0">Yönetim Şifresi<input id="sifre" type="password" autocomplete="current-password" required></label><button class="g">Giriş Yap</button></div></form>
+<div id="m" role="status"></div>
+<div id="ic" hidden>
+<div class="gunler"><button id="once" aria-label="Önceki gün">‹</button><div class="gunsec"><span id="guny" aria-hidden="true"></span><input id="gun" type="date" aria-label="Gün"></div><button id="sonra" aria-label="Sonraki gün">›</button><button id="bugun">Bugün</button><button id="yarin">Yarın</button></div>
+<div id="sol">
+<div class="baslik"><h2 id="bas"></h2><button id="haftab" class="ince" hidden>Hafta</button><button id="yazdir" class="ince">Yazdır</button><button id="yenile" class="ince">Yenile</button></div>
+<div id="hafta" hidden></div>
+<div id="ozet"></div>
+<div id="bosluk" role="group" aria-label="Boş saatler" hidden></div>
+<div class="suz"><input id="ara" type="search" placeholder="Ad veya Telefon Ara" aria-label="Bu günün listesinde ad veya telefon ara" autocomplete="off"><button id="suzb" aria-expanded="false" aria-controls="suzler">Süz</button><div id="suzler"><select id="fs" aria-label="Şubeye göre süz"></select><select id="fu" aria-label="Çalışana göre süz"></select><button id="gorunum">Çalışana Göre</button></div></div>
+<ul id="liste"></ul>
+</div>
+<section id="is" aria-labelledby="isb"><h2 id="isb" tabindex="-1">İşlemler</h2>
+<details id="tasirk" hidden><summary>Randevuyu Taşı</summary><form id="tasir"><p id="tasiro"></p>
+<div class="iki"><label>Yeni Gün<input id="rg" type="date" required></label><label>Yeni Saat<input id="rt" type="time" required></label><label>Şube<select id="rs"></select></label><label>Çalışan<select id="ru"></select></label></div>
+<p id="rn" aria-live="polite"></p><div id="rb" role="group" aria-labelledby="rn"></div>
+<p>Ad, telefon, hizmet ve iptal kodu aynı kalır. Müşteriye kendiliğinden haber gitmez, taşıyınca hazır mesaj çıkar.</p><div class="s" style="margin-top:12px"><button class="g">Yeni Saate Taşı</button><button type="button" id="rv">Vazgeç</button></div></form><div id="tasirh"></div></details>
+<details><summary>Randevu Ekle</summary><form id="ekle"><p>Telefonla arayan veya kapıdan gelen müşteri için.</p><p class="gunu"></p>
+<label>Hizmet<select id="eh2"></select></label><label id="ehl" hidden>Hizmetin Adı<input id="eh" maxlength="40"></label>
+<div class="iki"><label>Şube<select id="es"></select></label><label>Çalışan<select id="eu"></select></label><label>Saat<input id="et" type="time" required></label><label>Süre<select id="ed"><option value="30">30 dk</option><option value="60">60 dk</option><option value="90">90 dk</option><option value="120">120 dk</option></select></label><label>Ad<input id="ea" required maxlength="40"></label><label>Telefon (İsteğe Bağlı)<input id="ep" type="tel" maxlength="20"></label></div>
+<button class="g">Randevuyu Ekle</button></form></details>
+<details><summary>Yemek Molası Ver</summary><form id="mola"><p class="gunu"></p>
+<div class="iki"><label>Şube<select id="ms"></select></label><label>Çalışan<select id="mu"></select></label><label>Başlangıç<input id="mt" type="time" value="13:00" required></label><label>Süre<select id="md"><option value="15">15 dk</option><option value="30">30 dk</option><option value="45">45 dk</option><option value="60" selected>60 dk</option><option value="90">90 dk</option></select></label></div>
+<label>Seçili günden başlayarak kaç gün?<input id="mg" type="number" min="1" max="30" value="1" required></label><button class="g" style="margin-top:12px">Molayı Ekle</button></form></details>
+<details><summary>Çalışanı İzinli Yap</summary><form id="kapat"><p class="gunu"></p>
+<div class="iki"><label>Şube<select id="ks"></select></label><label>Çalışan<select id="ku"></select></label></div><label>Seçili günden başlayarak kaç gün?<input id="kg" type="number" min="1" max="30" value="1" required></label><button class="g" style="margin-top:12px">İzinli Yap</button></form></details>
+<details id="kapalik"><summary>Kapalı Günler</summary><form id="kapaligun"><p>Bayram, tadilat gibi günler. O günlere siteden randevu alınamaz. Alınmış randevular silinmez, aşağıda listelenir.</p>
+<label>Şube<select id="qs"></select></label><div class="iki"><label>İlk Gün<input id="qb" type="date" required></label><label>Son Gün<input id="qs2" type="date"></label></div><label>Açıklama (Müşteri Sitede Görür)<input id="qn" maxlength="60" autocomplete="off" placeholder="Örnek: Bayram tatili"></label><button class="g" style="margin-top:12px">Günleri Kapat</button></form><ul id="kapali" class="kayitlar"></ul></details>
+<details id="tasik"><summary>Ustanın Şubesini Değiştir</summary><form id="tasi">
+<div class="iki"><label>Şimdiki Şube<select id="ts"></select></label><label>Çalışan<select id="tu"></select></label></div><label>Yeni Şube<select id="ty"></select></label>
+<p>Hemen geçerli olur. Gelecek randevuları, molaları, izinleri ve panel şifresi ustayla birlikte yeni şubeye geçer.</p><button class="g">Şubeyi Değiştir</button></form><div id="haber"></div></details>
+<details><summary>Usta Girişleri</summary><ul id="girisler"></ul><form id="girisver">
+<div class="iki"><label>Şube<select id="gs"></select></label><label>Çalışan<select id="gu"></select></label></div><label>Yeni şifre (en az 8 karakter)<input id="gy" type="text" autocomplete="off" maxlength="60"></label>
+<div class="s" style="margin-top:12px"><button class="g" value="ver">Şifreyi Kaydet</button><button value="kaldir">Girişini Kapat</button></div></form></details>
+<details id="engellik"><summary>Engellenen Numaralar</summary><form id="engel"><p>Engellenen numara siteden randevu alamaz, "şubeyi ara" yazısını görür. Sen yine elle ekleyebilirsin. Aldığı randevular silinmez.</p>
+<label>Telefon<input id="ep2" type="tel" maxlength="20" autocomplete="off"></label><button class="g" style="margin-top:12px">Numarayı Engelle</button></form><ul id="engelli" class="kayitlar"></ul></details>
+<details id="gunlukk"><summary>Son İşlemler</summary><p class="kayitnot">Son 200 işlem, en yeni üstte. Yalnızca yönetim görür. <button type="button" class="ince" id="gyenile">Listeyi Yenile</button></p><ul id="gunluk" class="kayitlar" tabindex="0" aria-label="Son İşlemler"></ul></details>
+</section>
+<div id="alt"><button class="g" data-ac="ekle">+ Randevu Ekle</button><button data-ac="mola">Mola</button><button data-ac="">İşlemler</button></div>
+</div>
+<table id="baski"></table>
+</main>
+<script src="baglanti.js"></script>
+<script src="panel.js"></script></body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fffdf8'/%3E%3Cpath d='M16 8a4 4 0 1 0 .01 0M8 26q0-8 8-8t8 8' fill='none' stroke='%237d5e17' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Usta Paneli</title>
+<meta name="claude:search" content="Kuaför ve güzellik salonu çalışanı için şifreli panel. Usta kendi randevularını görür, müşteri ekler, mola verir ve WhatsApp hatırlatması açar.">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css"></head><body data-rol="usta">
+<header><div class="in"><h1 id="ad">Usta Paneli</h1><button id="cik" hidden>Çıkış</button></div></header>
+<main class="in">
+<p class="not" id="den" hidden></p>
+<form id="gir"><h2>Giriş</h2><div class="iki"><label>Şube<select id="bs"></select></label><label>Adın<select id="bu"></select></label></div>
+<div id="sf"><label style="margin:14px 0">Şifren<input id="sifre" type="password" autocomplete="current-password" required></label></div><button class="g" id="girb" disabled>Giriş Yap</button></form>
+<div id="m" role="status"></div>
+<div id="ic" hidden>
+<div class="gunler"><button id="once" aria-label="Önceki gün">‹</button><div class="gunsec"><span id="guny" aria-hidden="true"></span><input id="gun" type="date" aria-label="Gün"></div><button id="sonra" aria-label="Sonraki gün">›</button><button id="bugun">Bugün</button><button id="yarin">Yarın</button></div>
+<div id="sol">
+<div class="baslik"><h2 id="bas"></h2><button id="yazdir" class="ince">Yazdır</button><button id="yenile" class="ince">Yenile</button></div>
+<div id="ozet"></div>
+<div id="bosluk" role="group" aria-label="Boş saatler" hidden></div>
+<div class="suz"><input id="ara" type="search" placeholder="Ad veya Telefon Ara" aria-label="Bu günün listesinde ad veya telefon ara" autocomplete="off"><div class="tek"><select id="fs"></select><select id="fu"></select></div></div>
+<ul id="liste"></ul>
+</div>
+<section id="is" aria-labelledby="isb"><h2 id="isb" tabindex="-1">İşlemler</h2>
+<details><summary>Randevu Ekle</summary><form id="ekle"><p>Telefonla arayan veya kapıdan gelen müşteri için.</p><p class="gunu"></p>
+<label>Hizmet<select id="eh2"></select></label><label id="ehl" hidden>Hizmetin Adı<input id="eh" maxlength="40"></label>
+<div class="iki"><label class="tek">Şube<select id="es"></select></label><label class="tek">Çalışan<select id="eu"></select></label><label>Saat<input id="et" type="time" required></label><label>Süre<select id="ed"><option value="30">30 dk</option><option value="60">60 dk</option><option value="90">90 dk</option><option value="120">120 dk</option></select></label><label>Ad<input id="ea" required maxlength="40"></label><label>Telefon (İsteğe Bağlı)<input id="ep" type="tel" maxlength="20"></label></div>
+<button class="g">Randevuyu Ekle</button></form></details>
+<details><summary>Bugünkü Yemek Molam</summary><form id="mola">
+<div class="iki"><label class="tek">Şube<select id="ms"></select></label><label class="tek">Çalışan<select id="mu"></select></label><label>Başlangıç<input id="mt" type="time" value="13:00" required></label><label>Süre<select id="md"><option value="15">15 dk</option><option value="30">30 dk</option><option value="45">45 dk</option><option value="60" selected>60 dk</option><option value="90">90 dk</option></select></label></div>
+<p>Yalnızca bugün için geçerlidir. Sonraki günlerin molasını yönetim verir.</p><button class="g" style="margin-top:12px">Molayı Ekle</button></form></details>
+</section>
+<div id="alt"><button class="g" data-ac="ekle">+ Randevu Ekle</button><button data-ac="mola">Bugünkü Molam</button></div>
+</div>
+<table id="baski"></table>
+</main>
+<script src="baglanti.js"></script>
+<script src="panel.js"></script></body></html>

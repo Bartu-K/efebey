@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<!-- Şehrazat Beauty randevu sayfası -->
+<html lang="tr" data-tema="sehrazat"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8d9bd'/%3E%3Cpath d='M21.5 10q-1.5-3-5.5-3-5 0-5 4 0 3.5 5 4.7 5.5 1.3 5.5 5 0 4.3-5.5 4.3-4.5 0-6-3.5' fill='none' stroke='%2338281b' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Şehrazat Beauty Güzellik Salonu, Torbalı İzmir: Online Randevu</title>
+<meta name="description" content="Torbalı'da güzellik salonu Şehrazat Beauty. Cilt bakımı, lazer epilasyon, kaş, kirpik ve tırnak için uzmanını ve saatini seç, randevunu internetten al.">
+<!-- Alan adı belli olunca og:url ile gerçek bir fotoğraf için og:image eklenir -->
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Şehrazat Beauty">
+<meta property="og:title" content="Şehrazat Beauty Güzellik Salonu, Torbalı İzmir: Online Randevu">
+<meta property="og:description" content="Torbalı'da güzellik salonu Şehrazat Beauty. Cilt bakımı, lazer epilasyon, kaş, kirpik ve tırnak için uzmanını ve saatini seç, randevunu internetten al.">
+<meta name="claude:search" content="Bir güzellik salonu için randevu sitesi. Hizmet, uzman, gün ve saat seçilir, dolu saatler kapalı görünür. Şampanya, altın ve kahve tonlarında, çiçek taçlı bir profil çizimiyle açılır.">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--gold:#c79a45;--acik:#ecd08d;--dgold:#7a4a2c;--ink:#38281b;--koyu:#38281b;--koyu2:#5b4230;--dip:#2a1d13;--krem:#fbf4e8;
+--kagit:#fbf4e8;--yaprak:#fffdf8;--kraft:#f0dccb;--kraft-c:#d2ac92;--bant:#f3e2d3;--line:#e2cfb6;--cizgi:#a0835e;
+--soluk:#6d5743;--soluk-a:#6d5743;--soluk-k:#dccbb6;--sonuk:#a5937e;--kirmizi:#a3182b;--sec:#38281b;--sec-yazi:#ecd08d;
+--baslik:Marcellus,Georgia,serif;--kalin:400;--sik:-.012em;--yuv:12px;--yuv-d:999px;--yuv-b:20px;
+--doku:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+/* kâğıt dokusu: tek renk, çok hafif bir pütür */
+body{margin:0;background:var(--kagit) var(--doku);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--baslik);font-weight:var(--kalin);line-height:1.05;margin:0}
+h1{font-size:clamp(40px,5.6vw,76px);letter-spacing:var(--sik);text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,60px);letter-spacing:var(--sik);margin-bottom:clamp(24px,3.5vw,44px);text-wrap:balance}
+p{margin:0 0 1em;max-width:60ch}
+.in{max-width:1240px;margin:auto;padding:clamp(56px,7.5vw,100px) 24px}
+.small{font-size:15px}
+:focus-visible{outline:3px solid var(--dgold);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* düğmeler: koyu dolgu ana iş, altın dolgu koyu zemindeki ana iş, çerçeve yardımcı iş */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 28px;border:1.5px solid transparent;border-radius:var(--yuv-d);background:var(--koyu);color:#fff8ea;font:700 17px/1.2 Figtree,system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s}
+.btn:hover:not(:disabled){background:var(--koyu2)}
+.btn:disabled{opacity:.6;cursor:default}
+aside .btn,.cubuk .btn{background:var(--gold);color:var(--koyu)}
+aside .btn:hover:not(:disabled),.cubuk .btn:hover{background:var(--acik)}
+.yk>.btn,.ipt .btn:not(.r){border-color:var(--ink);background:none;color:var(--ink)}
+.yk>.btn:hover,.ipt .btn:not(.r):hover:not(:disabled){background:var(--ink);color:var(--kagit)}
+
+/* üst bantlar ve menü */
+.note{background:var(--kraft);color:var(--ink);font-size:14px;text-align:center;padding:7px 16px}
+.kmp{margin:0;max-width:none;background:var(--gold);color:var(--koyu);text-align:center;font-weight:700;padding:11px 16px}
+nav .in{padding-block:18px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 34px}
+nav a{color:inherit;font-weight:600;padding:10px 0;text-decoration:none}
+nav a:not(.lg):hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.lg{margin-right:auto;padding:0!important}.lg svg{display:block;width:224px;height:auto}
+
+/* açılış sahnesi */
+header{position:relative;overflow:hidden}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:24px;align-items:center;padding-block:0}
+header .txt{position:relative;z-index:1;padding-block:56px 104px}
+header p{margin:24px 0 32px;font-size:20px;max-width:32ch}
+header .btn{min-height:58px;padding-inline:36px;font-size:18px}
+.sahne{display:block;width:100%;height:clamp(420px,49vw,640px);overflow:visible}
+@keyframes yan{from{opacity:.25}to{opacity:1}}
+.isik{animation:yan 1.4s ease-out}
+
+/* randevu: solda adım numarası, ortada seçim, sağda bilet */
+.book{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:56px;counter-reset:adim;overflow-anchor:none}
+.adim{position:relative;padding:28px 0 32px 136px;border-top:1px solid var(--line)}
+.adim:first-child{padding-top:0;border:0}.adim:first-child .ab{top:0}
+.adim[hidden]+.adim{padding-top:0;border:0}.adim[hidden]+.adim .ab{top:0}
+.adim:not([hidden]){counter-increment:adim}
+.ab{position:absolute;left:0;top:28px;width:120px}
+.ab h3{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:21px}
+.ab h3::before,.no::before{content:counter(adim);display:grid;align-items:center;height:40px;color:var(--dgold);font-size:46px;line-height:1}
+.ab h3:focus,aside h3.no:focus{outline:0}
+.tamam h3::before{content:"\2713" / "";width:40px;border-radius:50%;background:var(--sec);color:var(--sec-yazi);font:700 19px Figtree,system-ui,sans-serif;justify-items:center}
+.oz,#o-g,#cac,.cubuk{display:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:50px;padding:10px 18px;border:1px solid var(--cizgi);border-radius:var(--yuv);background:var(--yaprak);color:var(--ink);font:600 16px/1.3 Figtree,system-ui,sans-serif;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.opts button:hover:not(:disabled):not([aria-pressed=true]){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opts button[aria-pressed=true]{background:var(--sec);border-color:var(--sec);color:var(--sec-yazi)}
+.opts button:disabled{opacity:.45;cursor:default}
+#o-s,.hg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hg{grid-column:1/-1}.hg+.hg{margin-top:16px}.hg b{grid-column:1/-1;font:var(--kalin) 19px var(--baslik)}
+#o-s button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;text-align:left}
+#o-s small{flex:none;font-size:14px;font-weight:400;white-space:nowrap}
+#o-t{display:block}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-bottom:20px}
+.opts>.tg{width:100%}
+.tg b{grid-column:1/-1;font-size:15px;font-weight:600}
+.opts .tg button{min-height:48px;padding:8px 4px;font-variant-numeric:tabular-nums}
+.opts .tg button.dolu{opacity:1;border:1px dashed var(--cizgi);background:none;color:var(--soluk);font-weight:400;text-decoration:line-through}
+#tn{margin:0;font-weight:600}
+.yk{margin:0 0 32px 136px}.yk>.btn{width:100%}
+.yl p{margin:16px 0 10px}.yl .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.yl .opts button{padding:8px 10px}
+.yl .opts small{display:block;font-size:14px;font-weight:400}.yl .opts .hep{grid-column:1/-1}
+#dn{margin:12px 0 0;color:var(--kirmizi);font-weight:600}#kg:empty{display:none}#kg{margin:12px 0 0}
+
+/* takvim */
+.cal{border:1px solid var(--cizgi);border-radius:var(--yuv-b);background:var(--yaprak);overflow:hidden}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 0}
+.ch strong{font:var(--kalin) 26px var(--baslik)}
+.ch button{width:46px;height:46px;padding:11px;border:0;border-radius:var(--yuv);background:none;color:inherit;cursor:pointer}
+.ch button:hover:not(:disabled){background:var(--kraft)}.ch button:disabled{opacity:.3;cursor:default}
+.ch svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:4px 12px 14px}
+.cw{padding-block:12px 4px;font-size:14px;font-weight:600;text-align:center;color:var(--soluk)}
+.cg button{position:relative;height:50px;padding:0;border:0;border-radius:var(--yuv);background:none;color:var(--ink);font:600 18px Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+.cg button:hover:not(:disabled){background:var(--kraft)}
+.cg button:disabled{color:var(--sonuk);font-weight:400;cursor:default}
+.cg .bugun::after{content:"";position:absolute;left:50%;bottom:6px;width:16px;height:3px;margin-left:-8px;background:var(--gold)}
+.cg button[aria-pressed=true],.cg button[aria-pressed=true]:hover{background:var(--sec);color:var(--sec-yazi)}
+
+/* bilet: özet üst parça, form alt koçan */
+aside{align-self:start;position:sticky;top:24px;padding:32px;border-radius:var(--yuv-b);background:var(--koyu);color:#fff8ea}
+aside h3{font-size:32px;margin-bottom:20px}
+aside dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:0}
+dt{color:var(--soluk-k)}dd{margin:0;font-weight:700;text-align:right;overflow-wrap:anywhere}
+#sum dt:last-of-type,#sum dd:last-child{align-self:end;padding-top:10px}
+#sum dd:last-child{color:var(--acik);font:var(--kalin) 34px/1 var(--baslik)}
+aside h3.no{position:relative;counter-increment:adim;display:flex;align-items:center;gap:12px;margin:28px 0 18px;padding-top:28px;border-top:2px dashed #ffffff4d;font-size:24px}
+aside h3.no::before{height:auto;color:var(--acik);font-size:32px}
+aside h3.no::after{content:"";position:absolute;inset:-13px -44px auto;height:24px;background:radial-gradient(circle at 12px 12px,var(--kagit) 11.5px,transparent 12px),radial-gradient(circle at calc(100% - 12px) 12px,var(--kagit) 11.5px,transparent 12px);pointer-events:none}
+label{display:block;font-weight:600;margin-bottom:16px}
+input,select{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;border:1px solid var(--cizgi);border-radius:var(--yuv);font:inherit;font-weight:400;background:#fffdf8;color:var(--koyu)}
+input::placeholder{color:#6b655c}
+aside .btn{width:100%}
+aside a{display:inline-block;padding:11px 0;color:var(--acik)}
+aside :focus-visible{outline-color:#fff}
+/* hata: her yerde aynı kırmızı */
+.uy{background:#b3202e;color:#fff;font-weight:600;font-size:15px;padding:10px 14px;border-radius:var(--yuv);margin:10px 0 0}.uy:empty{display:none}
+aside .uy{margin:-8px 0 16px}#a-t .uy{margin:0 0 12px}input[aria-invalid=true]{box-shadow:0 0 0 3px #b3202e}
+#out{overflow-wrap:anywhere}#out:not(:empty){margin-top:18px}#out p{margin-bottom:12px}#out p:last-child{margin:0}
+#out:has(.err){padding:14px;border-radius:var(--yuv);background:#b3202e;color:#fff;font-weight:700}
+/* onay bileti: siyah bilet açık kâğıda döner */
+.bitti #f,.bitti aside>h3,.bitti #sum{display:none}
+.bitti aside{padding-top:0;overflow:hidden;background:#fffdf8;color:var(--koyu);box-shadow:0 0 0 1px var(--koyu),0 18px 40px -18px #1615147a}
+.bitti aside a{color:var(--koyu)}.bitti aside :focus-visible{outline-color:var(--dgold)}.bitti #out:focus-visible{outline:0}
+.bitti #out{margin:0}
+@keyframes cik{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+.bitti aside{animation:cik .7s cubic-bezier(.3,.8,.3,1)}
+#out .ok{margin:0 -32px 24px;padding:24px 32px;background:var(--koyu);color:var(--acik);font:var(--kalin) 32px/1.1 var(--baslik)}
+#out .zaman{margin:0 0 20px;padding-bottom:20px;border-bottom:2px dashed var(--cizgi);font:var(--kalin) 28px/1.2 var(--baslik)}
+#out dl{margin:0 0 22px}#out dt{color:var(--soluk-a)}
+#out .kod{margin:0 -32px 16px;padding:18px 24px;background:var(--bant);font:700 23px/1.35 Figtree,sans-serif;letter-spacing:.04em;text-align:center}
+/* yeni randevuya geçilince eski bilet formun altında açık kâğıtta kalır */
+:not(.bitti)>.book #out:has(.ok){margin-top:24px;padding:0 20px 20px;border-radius:var(--yuv-b);overflow:hidden;background:#fffdf8;color:var(--koyu)}#out:has(.ok) :focus-visible{outline-color:var(--dgold)}
+#out .btn{margin-bottom:10px;background:var(--koyu);color:#fff8ea}#out .btn:hover{background:var(--koyu2)}
+#out .btn.c{border-color:var(--koyu);background:none;color:var(--koyu)}#out .btn.c:hover{background:var(--koyu);color:#fff8ea}
+/* randevuyu değiştir */
+.ipt{max-width:calc((100% - 56px)*.6364 - 136px);margin:40px 0 0 136px;border-radius:var(--yuv-b);background:var(--kraft)}
+.ipt{display:flow-root}#ic .btn{display:flex;margin:12px 0 0}.ipt summary{padding:17px 22px;font-weight:700;cursor:pointer}.ipt form{padding:4px 22px 10px}.ipt .btn{margin:0 8px 12px 0}.ipt [hidden]{display:none}
+#rd{margin:4px 0 20px;padding:20px;border-radius:var(--yuv);background:var(--kagit)}#rd .zaman{margin:0;font:var(--kalin) 24px/1.2 var(--baslik)}#rd .btn{margin:12px 0 0}
+/* randevu görünürken ana iş taşımak, iptal ikinci planda */
+#rd .btn:not(:disabled){background:var(--sec);color:var(--sec-yazi)}#rd:not([hidden])~.r:not([data-e]){border-color:var(--ink);background:none;color:var(--ink)}.r[data-e]{background:#b3202e!important;color:#fff}
+#ic{margin:0 22px 22px;font-weight:600}#ic:empty{display:none}#ic.err{background:#b3202e;color:#fff;padding:12px 14px;border-radius:var(--yuv)}
+
+/* kenar başlıklı bölümler: başlık solda, içerik sağda */
+.svc{background:var(--kraft) var(--doku)}
+@media(min-width:761px){
+ .svc .in,.sss,#galeri:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);column-gap:56px;align-items:start}
+ .svc .in{grid-template-rows:auto auto auto 1fr}.svc .in>*{grid-column:1}.svc #svc{grid-column:2;grid-row:1/span 4}
+ .sss h2{grid-row:1/span 9;position:sticky;top:32px}.sss details{grid-column:2}
+ .svc h2{margin-bottom:20px}.sss h2,#galeri h2{margin:0}
+}
+.svc .in>p:not(.also){margin-bottom:24px}
+.svc ul{list-style:none;margin:0;padding:0}
+.svc li+li{border-top:1px solid var(--kraft-c)}
+.svc li button{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.svc li:first-child button{padding-top:0}
+.svc li span{flex:1;font:var(--kalin) 25px/1.2 var(--baslik)}.svc li small{display:inline-block;width:100%;margin-top:2px;font:400 15px Figtree,system-ui,sans-serif}
+.svc strong{font:var(--kalin) 25px/1.2 var(--baslik);font-variant-numeric:tabular-nums}
+.svc li button::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .2s}
+.svc li button:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}.svc li button:hover::after{transform:translateX(5px) rotate(45deg)}
+.also{margin:16px 0 0}.also a,.sss a{color:inherit;font-weight:700;padding-block:12px;text-decoration-thickness:2px;text-underline-offset:4px}
+/* öncesi ve sonrası */
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}.gl figure{margin:0;max-width:520px}.gl figcaption{margin-top:8px;font-weight:600}
+.cmp{position:relative;aspect-ratio:4/5;border-radius:var(--yuv-b);overflow:hidden;--x:50%}.cmp>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.cmp .a{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp i{left:var(--x);right:auto;width:3px;margin-left:-1.5px;background:var(--gold)}.cmp input{margin:0;padding:0;opacity:0;cursor:ew-resize}.cmp:focus-within{outline:3px solid var(--dgold);outline-offset:3px}
+.ornek{display:flex;align-items:center;gap:24px}.ornek p{margin:0}.ornek i{flex:none;width:112px;height:140px;border-radius:var(--yuv);background:linear-gradient(90deg,#8d8577 49%,var(--gold) 49% 51%,#cfc4ae 51%)}
+.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:48px}.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--yuv);display:block}
+/* şubeler: tam genişlik koyu bölüm */
+#subeler{background:var(--koyu);color:#fff8ea;box-shadow:0 0 0 100vmax var(--koyu);clip-path:inset(0 -100vmax)}
+#subeler :focus-visible{outline-color:#fff}
+.br{display:grid;gap:48px 40px}
+.br>div{display:flex;flex-direction:column;align-items:flex-start}.br h3{font-size:28px;margin-bottom:14px}.br p{margin-bottom:12px}
+.dr{color:var(--acik);font-weight:700}.dr::before{content:"";display:inline-block;width:11px;height:11px;margin-right:9px;border:2px solid;border-radius:50%}.dr.acik::before{background:currentColor}
+.lnk{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:auto}.lnk a{padding:10px 0;color:inherit;font-weight:700;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:5px}
+.br .btn{margin-top:12px;background:var(--krem);color:var(--koyu)}.br .btn:hover{background:var(--acik)}
+/* sorular */
+.sss details+details{border-top:1px solid var(--line)}
+.sss summary{position:relative;padding:20px 48px 20px 0;list-style:none;font:var(--kalin) 22px/1.25 var(--baslik);cursor:pointer}.sss summary::-webkit-details-marker{display:none}
+.sss summary::before,.sss summary::after{content:"";position:absolute;right:8px;top:50%;width:18px;height:2px;margin-top:-1px;background:currentColor}.sss summary::after{transform:rotate(90deg);transition:transform .2s}.sss [open]>summary::after{transform:none}
+.sss details p{padding:0 48px 12px 0}.sss h2+details summary{padding-top:8px}.sss h2+details summary::before,.sss h2+details summary::after{top:calc(50% - 6px)}
+/* alt bilgi */
+footer{background:var(--dip);color:#fff8ea}footer .in{display:grid;grid-template-columns:1.75fr 1fr 1.2fr;gap:24px 40px;padding-block:64px}footer p{margin:0}
+footer strong{display:block;max-width:15ch;margin-bottom:12px;font:var(--kalin) 32px/1.12 var(--baslik)}
+footer nav .in,footer nav{padding:0}footer .in a{display:flex;align-items:center;min-height:44px;padding:0;width:fit-content;color:#fff8ea}footer :focus-visible{outline-color:#fff}
+footer .in div a{text-decoration-color:var(--gold);text-underline-offset:5px}
+
+@media(max-width:1020px){.book{gap:32px}.adim{padding-left:104px}.ab{width:92px}.yk{margin-left:104px}.ipt{max-width:calc((100% - 32px)*.6364 - 104px);margin-left:104px}#o-s{grid-template-columns:1fr}.hg{grid-template-columns:1fr}aside{padding:24px}aside h3.no::after{inset-inline:-36px}#out .ok,#out .kod{margin-inline:-24px;padding-inline:24px}}
+@media(max-width:760px){
+html{scroll-padding-bottom:84px}
+.in{padding-inline:20px}
+nav .in{flex-wrap:nowrap;gap:clamp(10px,3.6vw,20px);padding:6px 16px}nav a{font-size:15px;padding:11px 0}nav a.dg{display:none}
+.lg{display:flex;align-items:center;min-height:48px}.lg svg{width:clamp(96px,30vw,140px)}
+header .in{grid-template-columns:minmax(0,1fr);gap:0}
+header .txt{padding-block:32px 0}header h1{font-size:clamp(36px,10.6vw,52px)}header p{margin:14px 0 20px;font-size:17px}header .btn{min-height:52px}
+.sahne{height:min(74vw,340px);margin-top:20px}
+.book,.br{grid-template-columns:minmax(0,1fr)!important}.book{gap:32px}
+.adim{padding:22px 0 24px}.adim.kapali+.adim:not(.kapali){border-top-color:var(--line)}
+.adim .ab{position:relative;top:0;width:auto;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ab h3{flex-direction:row;align-items:center;gap:12px;font-size:21px}.ab h3::before,.no::before{min-width:26px;height:30px;font-size:32px}
+.tamam h3::before{width:26px;height:26px;font-size:14px}
+.adim.kapali{padding:0}.kapali>:not(.ab){display:none!important}
+.kapali .ab{margin:0;min-height:60px}.kapali h3{width:112px;flex:none}
+.kapali .oz{display:flex;flex:1;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:6px 0;border:0;background:none;color:inherit;font:600 16px/1.3 Figtree,system-ui,sans-serif;text-align:left;cursor:pointer}
+.oz::after{content:"";position:absolute;inset:0}.oz u{flex:none;font-size:15px;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.oz:focus-visible{outline:0}.oz:focus-visible::after{outline:3px solid var(--dgold);outline-offset:-2px;border-radius:var(--yuv)}
+.yk{margin:0 0 28px}.kapali+.yk{padding-top:20px;border-top:1px solid var(--line)}.ipt{max-width:none;margin:32px 0 0}
+#o-s,.hg{grid-template-columns:1fr 1fr}#o-s button{display:block;padding:9px 12px;font-size:15.5px}#o-s small{display:block;white-space:normal}
+#o-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}#o-g button{padding:7px 2px;font-size:15px}#o-g small{display:block;font-size:14px;font-weight:400}
+.cal:not(.acik)>.cg{display:none}.ch{padding:4px}.ch strong{font-size:20px}.ch #cac{display:block;width:auto;padding:0 8px;font:700 15px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px}.cg{padding-inline:6px}
+.tg{grid-template-columns:repeat(4,1fr)}
+aside{position:relative;top:0;padding:24px 20px}aside>h3:first-child,#sum>:not(:nth-last-child(-n+6)){display:none}
+aside h3.no::after{inset-inline:-32px}#out .ok,#out .kod{margin-inline:-20px;padding-inline:20px}
+.bitti .book>div{display:none}.bitti aside{scroll-margin-top:12px}
+.svc li span,.svc strong{font-size:21px}.sss summary{font-size:19px;padding-right:40px}.sss details p{padding-right:0}
+.br{gap:52px}.br .lnk{margin-top:0}
+footer .in{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:48px}footer nav{display:grid;grid-template-columns:1fr 1fr}
+.cubuk:not([hidden]){display:flex;align-items:center;gap:12px;position:fixed;z-index:5;inset:auto 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--koyu);color:#fff8ea;box-shadow:0 -1px 0 #fff8ea40}
+body:has(input:focus) .cubuk{display:none}
+.cubuk p{flex:1;margin:0;font-size:14px;line-height:1.35;overflow:hidden}.cubuk span{display:block;color:var(--soluk-k)}.cubuk strong{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cubuk .btn{flex:none;min-height:48px;padding:0 18px;font-size:16px}.cubuk :focus-visible{outline-color:#fff}
+}
+
+/* Şehrazat: şampanya duvar, sivri kemer, yumuşak köşe */
+header{background:linear-gradient(100deg,#f3e4c9,#e0c795);color:var(--ink)}header :focus-visible{outline-color:var(--ink)}
+@media(min-width:761px){.lg svg{width:190px}}
+.gr{columns:2;column-gap:48px}.gr>div{break-inside:avoid;margin-bottom:40px}.gr h3{margin-bottom:12px;font-size:28px}
+.svc .gr li button{min-height:58px;padding:8px 0}.svc .gr li span{font:600 17px/1.3 Figtree,system-ui,sans-serif}
+@media(min-width:761px){.br{grid-template-columns:minmax(0,1fr)}#subeler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);column-gap:56px}.br h3{font-size:36px}.ph{grid-column:1/-1}}
+@media(max-width:1020px){.gr{columns:1}}
+</style></head><body>
+<div class="note" id="note" hidden>Tanıtım sürümü: buradan gerçek randevu alınmaz. Fiyat, süre, saat, uzman ve logo örnektir.</div>
+<nav aria-label="Sayfa bölümleri"><div class="in"><a class="lg" href="#"><svg viewBox="0 0 300 92" role="img" aria-label="Şehrazat Beauty"><g transform="translate(0 0) scale(.36)"><g fill="none" stroke="#38281b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M137 108c5 10 6 19 4 28 0 4 13 17 14 22 1 4-8 4-9 6-1 3 5 4 5 7 0 2-4 3-4 4s4 2 3 5c-1 3-5 3-5 6 1 7 0 13-8 15-11 2-22-3-31-10M106 191c-1 15 2 25 12 32 15 9 40 6 62 17M70 160c4 22 2 40-12 52-14 10-32 14-44 27"/><path d="M120 137q9 6 17 1M122 126q9-6 17-1M124 140l-3 4M129 142l-1 5M134 141l1 5"/><path d="M92 142c-7-7-16 1-11 10 4 7 5 11 11 9"/><circle cx="88" cy="171" r="5"/><path d="M138 109C112 118 88 126 70 160M137 101C108 106 76 116 62 146M70 160C62 152 58 140 63 122 70 100 104 88 137 101"/><g fill="#f8f1e6"><g transform="translate(66 112)"><path transform="rotate(-95)" d="M0 0C-13 -14.0 -10.4 -30.0 0 -40C10.4 -30.0 13 -14.0 0 0z"/><path transform="rotate(-95)" d="M0 -10.0V-27.200000000000003"/><path transform="rotate(-60)" d="M0 0C-13 -14.0 -10.4 -30.0 0 -40C10.4 -30.0 13 -14.0 0 0z"/><path transform="rotate(-60)" d="M0 -10.0V-27.200000000000003"/><path transform="rotate(-130)" d="M0 0C-13 -14.0 -10.4 -30.0 0 -40C10.4 -30.0 13 -14.0 0 0z"/><path transform="rotate(-130)" d="M0 -10.0V-27.200000000000003"/><path transform="rotate(-25)" d="M0 0C-13 -14.0 -10.4 -30.0 0 -40C10.4 -30.0 13 -14.0 0 0z"/><path transform="rotate(-25)" d="M0 -10.0V-27.200000000000003"/></g><g transform="translate(118 92)"><path transform="rotate(75)" d="M0 0C-15 -15.399999999999999 -12.0 -33.0 0 -44C12.0 -33.0 15 -15.399999999999999 0 0z"/><path transform="rotate(75)" d="M0 -11.0V-29.92"/><path transform="rotate(45)" d="M0 0C-15 -15.399999999999999 -12.0 -33.0 0 -44C12.0 -33.0 15 -15.399999999999999 0 0z"/><path transform="rotate(45)" d="M0 -11.0V-29.92"/><path transform="rotate(15)" d="M0 0C-15 -15.399999999999999 -12.0 -33.0 0 -44C12.0 -33.0 15 -15.399999999999999 0 0z"/><path transform="rotate(15)" d="M0 -11.0V-29.92"/><path transform="rotate(-15)" d="M0 0C-15 -15.399999999999999 -12.0 -33.0 0 -44C12.0 -33.0 15 -15.399999999999999 0 0z"/><path transform="rotate(-15)" d="M0 -11.0V-29.92"/></g><g transform="translate(88 84)"><path transform="rotate(-62)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(-62)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(50)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(50)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(-36)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(-36)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(26)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(26)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(-10)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(-10)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(8)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(8)" d="M0 -14.5V-39.440000000000005"/></g><g transform="translate(92 98)"><path transform="rotate(-70)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(-70)" d="M0 -8.5V-23.12"/><path transform="rotate(62)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(62)" d="M0 -8.5V-23.12"/><path transform="rotate(-35)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(-35)" d="M0 -8.5V-23.12"/><path transform="rotate(30)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(30)" d="M0 -8.5V-23.12"/><path transform="rotate(0)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(0)" d="M0 -8.5V-23.12"/></g></g></g></g><text x="88" y="52" font-family="Marcellus,Georgia,serif" font-size="38" fill="#38281b" textLength="205">ŞEHRAZAT</text><text x="90" y="78" font-family="Marcellus,Georgia,serif" font-size="18" fill="#74551a" textLength="110">Beauty</text></svg></a><a href="#randevu">Randevu</a><a href="#hizmetler">Hizmetler</a><a href="#subeler">İletişim</a><a class="dg" href="efebey.html">Efebey Erkek Kuaförü</a></div></nav>
+<p class="kmp" id="kmp" hidden></p>
+<header><div class="in"><div class="txt">
+<h1>Torbalı'da Cilt, Lazer, Kaş ve Tırnak Bakımı</h1>
+<p>Hizmetini, uzmanını ve saatini seç, randevunu hemen al.</p>
+<a class="btn" href="#randevu">Randevu Al</a></div>
+<svg class="sahne" viewBox="0 0 520 620" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Işıklı altın halka içinde çiçek taçlı profil çizimi"><defs><radialGradient id="ha"><stop offset=".8" stop-color="#fffaf0"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient><linearGradient id="au" x2="1" y2="1"><stop stop-color="#e6c67c"/><stop offset=".5" stop-color="#a87a28"/><stop offset="1" stop-color="#e6c67c"/></linearGradient><clipPath id="cc"><path d="M0 0H440V250H400A180 180 0 0 1 40 250H0z"/></clipPath></defs><g transform="translate(0 28) scale(1.18)">
+<circle cx="220" cy="250" r="220" fill="url(#ha)"/><circle cx="220" cy="250" r="184" fill="#f8f1e6" stroke="url(#au)" stroke-width="13"/><g clip-path="url(#cc)"><g transform="translate(40 32) scale(1.78)"><g fill="none" stroke="#38281b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M137 108c5 10 6 19 4 28 0 4 13 17 14 22 1 4-8 4-9 6-1 3 5 4 5 7 0 2-4 3-4 4s4 2 3 5c-1 3-5 3-5 6 1 7 0 13-8 15-11 2-22-3-31-10M106 191c-1 15 2 25 12 32 15 9 40 6 62 17M70 160c4 22 2 40-12 52-14 10-32 14-44 27"/><path d="M120 137q9 6 17 1M122 126q9-6 17-1M124 140l-3 4M129 142l-1 5M134 141l1 5"/><path d="M92 142c-7-7-16 1-11 10 4 7 5 11 11 9"/><circle cx="88" cy="171" r="5"/><path d="M138 109C112 118 88 126 70 160M137 101C108 106 76 116 62 146M70 160C62 152 58 140 63 122 70 100 104 88 137 101"/><g fill="#f8f1e6"><g transform="translate(66 112)"><path transform="rotate(-95)" d="M0 0C-13 -14.0 -10.4 -30.0 0 -40C10.4 -30.0 13 -14.0 0 0z"/><path transform="rotate(-95)" d="M0 -10.0V-27.200000000000003"/><path transform="rotate(-60)" d="M0 0C-13 -14.0 -10.4 -30.0 0 -40C10.4 -30.0 13 -14.0 0 0z"/><path transform="rotate(-60)" d="M0 -10.0V-27.200000000000003"/><path transform="rotate(-130)" d="M0 0C-13 -14.0 -10.4 -30.0 0 -40C10.4 -30.0 13 -14.0 0 0z"/><path transform="rotate(-130)" d="M0 -10.0V-27.200000000000003"/><path transform="rotate(-25)" d="M0 0C-13 -14.0 -10.4 -30.0 0 -40C10.4 -30.0 13 -14.0 0 0z"/><path transform="rotate(-25)" d="M0 -10.0V-27.200000000000003"/></g><g transform="translate(118 92)"><path transform="rotate(75)" d="M0 0C-15 -15.399999999999999 -12.0 -33.0 0 -44C12.0 -33.0 15 -15.399999999999999 0 0z"/><path transform="rotate(75)" d="M0 -11.0V-29.92"/><path transform="rotate(45)" d="M0 0C-15 -15.399999999999999 -12.0 -33.0 0 -44C12.0 -33.0 15 -15.399999999999999 0 0z"/><path transform="rotate(45)" d="M0 -11.0V-29.92"/><path transform="rotate(15)" d="M0 0C-15 -15.399999999999999 -12.0 -33.0 0 -44C12.0 -33.0 15 -15.399999999999999 0 0z"/><path transform="rotate(15)" d="M0 -11.0V-29.92"/><path transform="rotate(-15)" d="M0 0C-15 -15.399999999999999 -12.0 -33.0 0 -44C12.0 -33.0 15 -15.399999999999999 0 0z"/><path transform="rotate(-15)" d="M0 -11.0V-29.92"/></g><g transform="translate(88 84)"><path transform="rotate(-62)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(-62)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(50)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(50)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(-36)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(-36)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(26)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(26)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(-10)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(-10)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(8)" d="M0 0C-19 -20.299999999999997 -15.200000000000001 -43.5 0 -58C15.200000000000001 -43.5 19 -20.299999999999997 0 0z"/><path transform="rotate(8)" d="M0 -14.5V-39.440000000000005"/></g><g transform="translate(92 98)"><path transform="rotate(-70)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(-70)" d="M0 -8.5V-23.12"/><path transform="rotate(62)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(62)" d="M0 -8.5V-23.12"/><path transform="rotate(-35)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(-35)" d="M0 -8.5V-23.12"/><path transform="rotate(30)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(30)" d="M0 -8.5V-23.12"/><path transform="rotate(0)" d="M0 0C-13 -11.899999999999999 -10.4 -25.5 0 -34C10.4 -25.5 13 -11.899999999999999 0 0z"/><path transform="rotate(0)" d="M0 -8.5V-23.12"/></g></g></g></g></g>
+<g transform="translate(66 372)"><g fill="#e9d3a0" stroke="#8d6a22" stroke-width="2" stroke-linejoin="round"><g transform="translate(0 0)"><path transform="rotate(-80)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(-80)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(80)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(80)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(-45)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(-45)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(45)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(45)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(0)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(0)" d="M0 -14.5V-39.440000000000005"/></g></g></g><g transform="translate(374 372)"><g fill="#e9d3a0" stroke="#8d6a22" stroke-width="2" stroke-linejoin="round"><g transform="translate(0 0)"><path transform="rotate(-80)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(-80)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(80)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(80)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(-45)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(-45)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(45)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(45)" d="M0 -14.5V-39.440000000000005"/><path transform="rotate(0)" d="M0 0C-18 -20.299999999999997 -14.4 -43.5 0 -58C14.4 -43.5 18 -20.299999999999997 0 0z"/><path transform="rotate(0)" d="M0 -14.5V-39.440000000000005"/></g></g></g></g></svg>
+</div></header>
+<main>
+<section id="randevu" class="in"><h2>Randevunu Seç</h2><div class="book"><div>
+<div class="adim" id="a-b" role="group" aria-labelledby="h-b"><div class="ab"><h3 id="h-b" tabindex="-1">Salon</h3><button type="button" class="oz" data-ac="b"><span></span><u></u></button></div><div class="opts" id="o-b"></div></div>
+<div class="adim" id="a-s" role="group" aria-labelledby="h-s"><div class="ab"><h3 id="h-s" tabindex="-1">Hizmet</h3><button type="button" class="oz" data-ac="s"><span></span><u></u></button></div><div class="opts" id="o-s"></div></div>
+<div class="adim" id="a-u" role="group" aria-labelledby="h-u" aria-describedby="u-hata"><div class="ab"><h3 id="h-u" tabindex="-1">Uzman</h3><button type="button" class="oz" data-ac="u"><span></span><u></u></button></div><div class="opts" id="o-u"></div><p class="uy" id="u-hata"></p></div>
+<div class="yk" id="yk"><button type="button" class="btn" id="yb">En Yakın Boş Saati Bul</button><div class="yl" id="yl" aria-live="polite"></div></div>
+<div class="adim" id="a-d" role="group" aria-labelledby="h-d"><div class="ab"><h3 id="h-d" tabindex="-1">Gün</h3><button type="button" class="oz" data-ac="d"><span></span><u></u></button></div><div class="opts" id="o-g"></div><div class="cal" id="cal"><div class="ch"><button type="button" id="geri" aria-label="Önceki ay"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><strong id="ay" aria-live="polite"></strong><button type="button" id="cac" aria-expanded="false" aria-controls="o-d">Takvimi Aç</button><button type="button" id="ileri" aria-label="Sonraki ay"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="cg cw" aria-hidden="true"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div><div class="cg" id="o-d"></div></div><p id="dn" class="small" aria-live="polite"></p><p id="kg" class="small"></p></div>
+<div class="adim" id="a-t" role="group" aria-labelledby="h-t" aria-describedby="t-hata tn"><div class="ab"><h3 id="h-t" tabindex="-1">Saat</h3><button type="button" class="oz" data-ac="t"><span></span><u></u></button></div><p class="uy" id="t-hata"></p><div class="opts" id="o-t"></div><p id="tn" class="small" aria-live="polite"></p><div class="yl" id="ty" aria-live="polite"></div></div>
+</div>
+<aside><h3>Randevun</h3><dl id="sum"></dl>
+<h3 class="no" id="a-f" tabindex="-1">Bilgilerin</h3>
+<form id="f" novalidate><label>Adın<input id="ad" required maxlength="40" autocomplete="given-name" aria-describedby="ad-hata"></label><p class="uy" id="ad-hata"></p><label>Telefonun<input id="tel" type="tel" required maxlength="20" autocomplete="tel" placeholder="05xx xxx xx xx" aria-describedby="tel-hata"></label><p class="uy" id="tel-hata"></p><button class="btn" id="gonder">Randevuyu Al</button></form><div id="out" tabindex="-1" aria-live="polite"></div><p class="small" style="margin:20px 0 0">Adın ve telefonun randevun için kaydedilir. <span id="wp" hidden>Onay ve hatırlatma mesajı WhatsApp'tan gelir. </span><a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a></p></aside>
+</div>
+<details class="ipt" id="iptal"><summary id="ip">Randevumu Değiştir veya İptal Et</summary><form id="fi"><label>İptal kodun<input id="ikod" required maxlength="12" autocomplete="off" autocapitalize="characters"></label><label>Telefonun<input id="itel" aria-describedby="ic" type="tel" required maxlength="20" autocomplete="tel" placeholder="05xx xxx xx xx"></label><button type="button" class="btn" id="ib" hidden>Randevumu Göster</button><div id="rd" role="group" aria-label="Randevun" tabindex="-1" hidden></div><button class="btn r">Randevuyu İptal Et</button></form><p id="ic" role="status"></p></details></section>
+<section class="svc" id="hizmetler"><div class="in"><h2>Hizmetler</h2><p>Bir hizmete dokun, randevu bölümüne seçili olarak geç.</p><div id="svc"></div><p class="also" id="fn" hidden></p></div></section>
+<section class="in" id="galeri" hidden><h2>Öncesi ve Sonrası</h2><div class="gl" id="gal"></div></section>
+<section class="in" id="subeler"><h2>İletişim</h2><div class="br" id="br"></div><div class="ph" id="ph" hidden></div></section>
+<section class="in sss" id="sss"><h2>Sık Sorulanlar</h2><details><summary>Randevu Nasıl Alınır?</summary><p>Hizmetini, uzmanını, gününü ve saatini seç. Adını ve cep telefonunu yazıp "Randevuyu Al" düğmesine bas.</p></details><details><summary>Uzmanımı Kendim mi Seçiyorum?</summary><p>Evet. Uzmanını seçmeden saatler açılmaz, çünkü boş saatler seçtiğin kişiye göre gösterilir.</p></details><details><summary>Randevumun Alındığını Nasıl Anlarım?</summary><p>Ekranda "Randevun Alındı" yazısı ve 8 karakterlik iptal kodun çıkar. Kod yalnızca ekranda gösterilir, bu yüzden kopyala veya not al. Randevunu telefonunun takvimine de ekleyebilirsin.</p></details><details><summary>Randevumu Nasıl İptal Ederim?</summary><p><a href="#iptal">Randevumu Değiştir veya İptal Et</a> bölümüne iptal kodunu ve randevuyu alırken yazdığın telefonu gir, "Randevuyu İptal Et" düğmesine bas. Saati geçmiş randevu siteden iptal edilemez. Kodun yoksa salona ulaş.</p></details><details><summary>Randevu Saatimi Değiştirebilir miyim?</summary><p>Evet. <a href="#iptal">Randevumu Değiştir veya İptal Et</a> bölümüne iptal kodunu ve telefonunu yazıp "Randevumu Göster" düğmesine bas, sonra yeni gününü ve saatini seç. Hizmetin ve uzmanın aynı kalır, iptal kodun değişmez. Başka bir uzman istersen önce yeni randevunu al, sonra eskisini iptal et.</p></details><details><summary>Aynı Telefonla Kaç Randevu Alabilirim?</summary><p>Bugün ve sonraki günler için en fazla 3 randevu alabilirsin.</p></details></section>
+</main>
+<div class="cubuk" id="cubuk" role="region" aria-label="Randevu özeti" hidden><p><span id="cs"></span><strong id="co"></strong></p><button type="button" class="btn" id="cd"></button></div>
+<footer><div class="in"><p><strong>Şehrazat Beauty</strong>Torbalı / İzmir</p>
+<nav aria-label="Alt menü"><a href="#randevu">Randevu Al</a><a href="#hizmetler">Hizmetler</a><a href="#subeler">İletişim</a><a href="#sss">Sık Sorulanlar</a></nav>
+<div><a href="https://www.instagram.com/sehrazat.beauty/" target="_blank" rel="noopener">Instagram: @sehrazat.beauty</a><a href="efebey.html">Efebey Erkek Kuaförü</a><a href="kvkk.html">KVKK Aydınlatma Metni</a></div></div></footer>
+<script src="baglanti.js"></script>
+<script>
+/* ===== AYARLAR: bilgi değişince yalnızca burası düzenlenir ===== */
+const AYAR={
+ taslak:true, // yayına alırken false yapın ve yukarıdaki "robots" satırını silin
+ kampanya:{metin:'',bitis:''}, // metin boşsa bant çıkmaz. bitis: '2027-01-31' gibi, o günden sonra kendiliğinden kalkar
+ galeri:[], // {once:'once1.jpg',sonra:'sonra1.jpg',ad:'Saç Kesimi'}. Yalnızca yazılı izin veren müşteriler
+ // ad: Google'daki koddaki adla birebir aynı olmalı. gorunen: sitede yazan ad (yoksa ad kullanılır)
+ // harita: Google Haritalar bağlantısı (yoksa adres aranır). yorum: Google yorum bağlantısı (yoksa düğme çıkmaz)
+ // whatsapp: ülke koduyla, boşluksuz (905xxxxxxxxx). kapali: 0 Pazar, 1 Pazartesi ... 6 Cumartesi
+ // ac, kapa ve kapali burada yalnızca yedektir: gerçek kayıtta saatler Google'daki koddan (Code.gs) okunur, okunamazsa bunlar geçerli olur
+ subeler:[
+  {ad:'Şehrazat Beauty',adres:'Ertuğrul Mah., Necati Doğanoğlu Sk. No: 13/A',telefon:'0545 520 69 95',harita:'https://maps.app.goo.gl/WLahcTBfCFjd3VzJ7',yorum:'https://maps.app.goo.gl/WLahcTBfCFjd3VzJ7',whatsapp:'',ac:'10:00',kapa:'20:00',kapali:[],ustalar:['1. uzman','2. uzman']}
+ ],
+ hizmetler:HIZMETLER['Şehrazat Beauty'], // hizmet, fiyat ve süreler baglanti.js dosyasının başındadır, panel de oradan okur
+
+ fotograflar:[] // örnek: ['foto1.jpg','foto2.jpg']
+};
+{
+const $=i=>document.getElementById(i),B=AYAR.subeler,S=AYAR.hizmetler;
+const G=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const gun=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d};
+const day=(d,o)=>d.toLocaleDateString('tr-TR',o===uzun&&d.getFullYear()!==new Date().getFullYear()?{...o,year:'numeric'}:o),uzun={day:'numeric',month:'long',weekday:'long'};
+const dk=x=>{const[a,b]=x.split(':');return a*60+ +b},ss=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+const tl=n=>n?n.toLocaleString('tr-TR')+' TL':'Fiyat Sorun';
+const s={b:0,s:1,u:-1,d:gun(0),t:''};let ay;
+// Adım adları. onay: müşterinin dokunduğu adımlar, acik: değiştirmek için yeniden açılan adım
+const AD={b:'Salon',s:'Hizmet',u:'Uzman',d:'Gün',t:'Saat'},onay={},dar=matchMedia('(max-width:760px)');let acik='';
+// Ekranda her kelimenin ilk harfini büyütür (ve hariç). Kayıttaki şube ve usta adları değişmez
+const bas=x=>x.split(' ').map(w=>w==='ve'?w:w.charAt(0).toLocaleUpperCase('tr-TR')+w.slice(1)).join(' ');
+const isim=x=>bas(x.gorunen||x.ad);
+const adDuzelt=x=>bas(x.trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR'));
+const usta=()=>B[s.b].ustalar;
+// Kapalı günler (bayram, tadilat) ve çalışma saatleri kayıttan gelir
+let KG=[],eskiKod=false;const kapaliGun=(d,b=B[s.b])=>kapaliBul(KG,b.ad,iso(d));
+const kapali=(d,b=B[s.b])=>b.kapali.includes(d.getDay())||!!kapaliGun(d,b);
+const saatler=(d,b=B[s.b],sure=S[s.s][2])=>{if(d<gun(0)||d>gun(60)||kapali(d,b))return[];const n=new Date(),r=[],bu=iso(d)===iso(n);for(let m=dk(b.ac);m<=dk(b.kapa)-sure;m+=30)if(!bu||m>n.getHours()*60+n.getMinutes())r.push(ss(m));return r};
+// Dolu saatler: null okunuyor, false okunamadı, dizi hazır
+let dolu=null,sira=0,son=0,bitti=false; // bitti: son gönderim kaydedildi, yeni seçim yapılmadı
+const cakisir=(a,b,x)=>a<x.bas+x.sure&&x.bas<a+b;
+const doluMu=t=>dolu.some(x=>x.usta===(usta()[s.u]||'')&&cakisir(dk(t),S[s.s][2],x));
+let engel=false;addEventListener('securitypolicyviolation',()=>engel=true);
+const sor=async q=>KAYIT?(await fetch(KAYIT+'?'+new URLSearchParams(q),{signal:AbortSignal.timeout(15000)})).json():deneme.bak(q,ASIL);
+const getir=async q=>{const v=await sor(q);if(!Array.isArray(v.dolu))throw 0;return v};
+// Usta listesinin son hali kayıttan gelir (yönetim panelinden şube değişmiş olabilir)
+const kadro=(b,l)=>{if(!Array.isArray(l)||l.join()===b.ustalar.join())return;const u=b===B[s.b]&&b.ustalar[s.u];b.ustalar=l;if(b===B[s.b]){s.u=l.indexOf(u);if(s.u<0)s.t=''}};
+const ASIL=Object.fromEntries(B.map(b=>[b.ad,b.ustalar]));
+// Saatleri ve kapalı günleri cevaptan alır. Google'daki kod eskiyse bu alanlar yoktur, AYARLAR geçerli kalır
+const uygula=v=>{const sa=/^\d\d:\d\d$/;eskiKod=!v.saatler;$('ib').hidden=!(v.surum>=8);$('wp').hidden=v.whatsapp!==true;$('ip').textContent=v.surum>=8?'Randevumu Değiştir veya İptal Et':'Randevumu İptal Et'; // değiştirme 8. sürümle geldi
+ for(const b of B){const y=v.saatler?.[b.ad];if(y&&sa.test(y.ac)&&sa.test(y.kapa)&&Array.isArray(y.kapali))Object.assign(b,{ac:y.ac,kapa:y.kapa,kapali:y.kapali})}
+ if(Array.isArray(v.kapaliGunler))KG=v.kapaliGunler;durumYaz();saatYaz()};
+async function oku(){
+ const n=++sira;dolu=null;son=Date.now();draw(); // önce çiz: gün kapalıysa ilk açık güne geçer
+ const b=B[s.b],q={sube:b.ad,tarih:iso(s.d)};let v;
+ try{const c=await getir(q).catch(async()=>{await new Promise(r=>setTimeout(r,1500));return getir(q)});if(n!==sira)return;v=c.dolu;kadro(b,c.ustalar);uygula(c)}catch{v=false}
+ if(n!==sira)return;
+ if(!saatler(s.d).length&&saatler(ilkGun()).length)return oku(); // bu gün kapalıymış, ilk açık günü oku
+ dolu=v;draw()
+}
+const kaydet=async v=>KAYIT?gonder(v):v.usta&&!deneme.kadro(ASIL)[v.sube].includes(v.usta)?{hata:'tasindi'}:deneme.ekle(v);
+const gunAd=d=>({[iso(gun(0))]:'Bugün, ',[iso(gun(1))]:'Yarın, '}[iso(d)]||'')+day(d,uzun);
+const ilkGun=()=>{for(let i=0;i<=60;i++)if(saatler(gun(i)).length)return gun(i);return gun(0)};
+const ayBasi=d=>new Date(d.getFullYear(),d.getMonth(),1);
+function takvim(){
+ const y=ay.getFullYear(),m=ay.getMonth(),bos=(ay.getDay()+6)%7,son=new Date(y,m+1,0).getDate();
+ $('ay').textContent=ay.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});
+ $('geri').disabled=ay<=ayBasi(gun(0));
+ $('o-d').innerHTML=[...Array(son)].map((_,i)=>{const d=new Date(y,m,i+1),k=iso(d),b=k===iso(gun(0));
+  return`<button type="button" data-k="d" data-i="${k}" aria-label="${d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}${b?', bugün':''}" aria-pressed="${k===iso(s.d)}" class="${b?'bugun':''}" style="${i?'':'grid-column-start:'+(bos+1)}" ${saatler(d).length?'':'disabled'}>${i+1}</button>`}).join('');
+ // Telefondaki yakın günler. Seçili gün daha ilerideyse son kutuda durur
+ const g=[...Array(8)].map((_,i)=>gun(i));if(s.d>g[7])g[7]=s.d;
+ $('o-g').innerHTML=g.map((d,i)=>`<button type="button" data-k="d" data-i="${iso(d)}" aria-label="${gunAd(d)}" aria-pressed="${iso(d)===iso(s.d)}" ${saatler(d).length?'':'disabled'}>${['Bugün','Yarın'][i]||day(d,{weekday:'short'})}<small>${day(d,{day:'numeric',month:'short'})}</small></button>`).join('');
+ // Kapalı günlerin nedeni. Açıklama elle yazıldığı için düz yazı olarak konur
+ for(const e of $('o-d').children){const k=kapaliBul(KG,B[s.b].ad,e.dataset.i);if(k)e.ariaLabel+=', kapalı'+(k.neden?': '+k.neden:'')}
+ const kg=KG.filter(x=>(!x.sube||x.sube===B[s.b].ad)&&x.bas<=iso(gun(60))&&x.bit>=iso(gun(0))).sort((a,b)=>a.bas<b.bas?-1:1);
+ $('kg').textContent=kg.length?'Kapalı günler: '+kg.map(x=>aralik(x.bas,x.bit)+(x.neden?' ('+x.neden+')':'')).join(', ')+'.':'';
+ // Sekme tuşu takvimde tek durak yapar, günler arasında ok tuşlarıyla gezilir
+ const a=[...$('o-d').querySelectorAll('button:enabled')],o=a.find(x=>x.ariaPressed==='true')||a[0];a.forEach(x=>x.tabIndex=x===o?0:-1);
+}
+const adimlar=()=>['b','s','u','d','t'].filter(k=>k==='b'?B.length>1:k!=='u'||usta().length);
+const bitmis=k=>k==='u'?s.u>=0:k==='t'?!!s.t:k==='d'?!!(s.t||onay.d):!!onay[k];
+const sonraki=()=>adimlar().find(k=>!bitmis(k))||'f';
+const sureFiyat=x=>x[2]+' dk'+(x[1]?' · '+tl(x[1]):'');
+// Biten adım telefonda tek satıra iner. Gün, saat seçilene kadar açık kalır
+function sirala(){
+ const l=adimlar(),h=S[s.s],oz={b:isim(B[s.b]),s:h[0]+', '+sureFiyat(h),u:bas(usta()[s.u]||''),d:gunAd(s.d),t:s.t},hazir=!usta().length||s.u>=0;
+ for(const k of l){const a=$('a-'+k),b=a.querySelector('.oz'),t=bitmis(k),gz=k==='d'||k==='t';
+  a.classList.toggle('tamam',t);a.classList.toggle('kapali',acik!==k&&(gz?!!s.t||!hazir:t));
+  b.children[0].textContent=t?oz[k]:'';b.children[1].textContent=t?'Değiştir':'Seç';b.setAttribute('aria-label',AD[k]+(t?': '+oz[k]+', değiştir':', seç'))}
+ $('yk').hidden=eskiKod||h[2]>120||dar.matches&&!!s.t;
+ $('randevu').classList.toggle('bitti',bitti);
+ const n=sonraki(),i=l.indexOf(n);
+ $('cs').textContent=`Adım ${(i<0?l.length:i)+1} / ${l.length+1}`+(onay.s&&h[1]?' · '+tl(h[1]):'');
+ $('co').textContent=[s.t&&day(s.d,{day:'numeric',month:'short'})+' '+s.t,onay.s&&h[0],oz.u,onay.b&&B.length>1&&bas(B[s.b].gorunen||B[s.b].ad)].filter(Boolean).join(', ')||'Hizmetini seçerek başla';
+ $('cd').textContent=n==='f'?'Bilgilerini Yaz':AD[n]+' Seç';cubuk();
+}
+// Alt çubuk yalnızca adımlar ekrandayken görünür, form görününce çekilir
+const gorunur={};const cubuk=()=>$('cubuk').hidden=bitti||!gorunur.adim||gorunur.form;
+const izle=(e,ad,m)=>new IntersectionObserver(l=>{gorunur[ad]=l.at(-1).isIntersecting;cubuk()},{rootMargin:m}).observe(e);
+izle(document.querySelector('.book>div'),'adim','0px 0px -50% 0px');izle(document.querySelector('aside'),'form','0px 0px -76px 0px');
+// Adımı ekrana getirir. Zaten rahat görünüyorsa sayfayı oynatmaz
+function git(k,zorla){
+ $(k==='f'?'a-f':'h-'+k).focus({preventScroll:true});
+ let e=$('a-'+k),y=e.getBoundingClientRect().top;if(!zorla&&y>=8&&y<innerHeight*.45)return;
+ if(k==='t'&&!zorla&&!$('a-d').classList.contains('kapali'))y=$('a-d').getBoundingClientRect().top; // seçilen gün de görünsün
+ if(k==='f')y=document.querySelector('aside').getBoundingClientRect().top;
+ scrollTo({top:scrollY+y-14});
+}
+// Hizmetleri gruplarına ayırır. Düğmedeki numara hizmetin S dizisindeki sırasıdır
+const gruplar=[...new Set(S.map(x=>x[3]))].map(g=>[g,S.map((x,i)=>[x,i]).filter(([x])=>x[3]===g)]);
+const takvimAc=x=>{$('cal').classList.toggle('acik',x);$('cac').setAttribute('aria-expanded',x);$('cac').textContent=x?'Kapat':'Takvimi Aç'};
+const row=(k,a,off=()=>false)=>$('o-'+k).innerHTML=a.map((x,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-pressed="${s[k]===(k==='t'?x:i)}" ${off(i)?'disabled':''}>${kac(x)}</button>`).join('');
+function draw(){
+ const ae=document.activeElement,od=ae?.dataset||{},odak=od.k&&`#${ae.closest('[id^=o-]').id} [data-i="${od.i}"]`,eski=s.t;
+ if(usta().length===1)s.u=0;
+ if(!saatler(s.d).length){const e=s.d,k=kapaliGun(e);s.d=ilkGun();s.t='';if(ay)$('dn').textContent=`${isim(B[s.b])}: ${day(e,uzun)} ${k?'kapalı'+(k.neden?' ('+k.neden+')':''):'uygun değil'}. ${iso(s.d)===iso(e)?'Önümüzdeki 60 günde açık gün yok.':'İlk açık güne geçildi, istersen başka bir gün seç.'}`;ay=ayBasi(s.d)}
+ ay=ay||ayBasi(s.d);
+ const secili=!usta().length||s.u>=0;let dolgun='';
+ if(!saatler(s.d).includes(s.t)||dolu===false||(dolu&&secili&&doluMu(s.t)))s.t='';
+ if(eski&&!s.t&&dolu)isaret('t','Seçtiğin saat artık uygun değil. Yeni bir saat seç.');
+ row('b',B.map(isim));
+ $('o-s').innerHTML=gruplar.map(([g,l])=>{const d=l.map(([x,i])=>`<button type="button" data-k="s" data-i="${i}" aria-pressed="${s.s===i}">${kac(x[0])}<small>${sureFiyat(x)}</small></button>`).join('');return g?`<div class="hg" role="group" aria-label="${kac(g)}"><b>${kac(g)}</b>${d}</div>`:d}).join('');
+ row('u',usta().map(bas));
+ $('o-b').parentElement.hidden=B.length<2;$('o-u').parentElement.hidden=!usta().length;
+ takvim();
+ if(!secili||!dolu){$('o-t').innerHTML='';$('tn').textContent=!secili?'Boş saatleri görmek için önce uzmanını seç.':dolu===null?'Boş saatler kontrol ediliyor…':engel?'Bu önizleme internete bağlanamıyor. Dosyayı indirip Chrome ile aç.':'Boş saatler şu an okunamıyor. İnternetini kontrol et ya da salonu ara.';
+  if(secili&&dolu===false)$('o-t').innerHTML='<button type="button" id="tekrar">Yeniden Dene</button>'}
+ else{const l=saatler(s.d),hic=l.length&&l.every(doluMu);
+  $('o-t').innerHTML=hic?'':[['Sabah',0,720],['Öğleden Sonra',720,1020],['Akşam',1020,1440]].map(([ad,a,z])=>{const g=l.filter(x=>dk(x)>=a&&dk(x)<z);
+   return g.length?`<div class="tg" role="group" aria-label="${ad}"><b>${ad}</b>${g.map(x=>`<button type="button" data-k="t" data-i="${l.indexOf(x)}" aria-pressed="${s.t===x}" ${doluMu(x)?`class="dolu" disabled aria-label="${x} dolu"`:''}>${x}</button>`).join('')}</div>`:''}).join('');
+  if(hic)dolgun=[s.b,s.s,s.u,iso(s.d)].join();
+  $('tn').textContent=!l.length?'Bu gün kapalı.':hic?`${usta().length?bas(usta()[s.u])+' için ':''}${day(s.d,uzun)} dolu.`:l.some(doluMu)?'Üstü çizili saatler dolu.':''}
+ const r=[['Salon',isim(B[s.b])],['Hizmet',S[s.s][0]],['Gün',day(s.d,uzun)],['Saat',s.t||'Seçilmedi'],['Fiyat',tl(S[s.s][1])]];
+ if(usta().length)r.splice(2,0,['Uzman',bas(usta()[s.u]||'Seçilmedi')]);
+ $('sum').innerHTML=r.map(([a,b])=>`<dt>${a}</dt><dd>${kac(b)}</dd>`).join('');
+ if($('ty').dataset.g!==dolgun){sil($('ty'));$('ty').dataset.g=dolgun;if(dolgun&&!eskiKod)bul($('ty'),usta()[s.u]||'')}
+ if(dolgun&&eskiKod)$('tn').textContent+=' Başka bir gün ya da uzman seç.';
+ yakinIsaret();sirala();
+ if(odak)document.querySelector(odak)?.focus({preventScroll:true});
+}
+// En yakın boş saatler. kap: yl (düğmenin altı) ya da ty (dolu günün yerine). u boşsa şubedeki herkese bakılır
+let ySon=0;const sil=kap=>{kap.dataset.n=++ySon;kap.dataset.g='';kap.replaceChildren()};
+const yakinIsaret=()=>{for(const e of document.querySelectorAll('.yl [data-y]'))e.setAttribute('aria-pressed',e.dataset.y===[iso(s.d),s.t,usta()[s.u]||''].join('|'))};
+async function bul(kap,u){
+ const no=kap.dataset.n=String(++ySon),b=B[s.b],h=S[s.s],q={ne:'yakin',sube:b.ad,usta:u,sure:h[2],tarih:iso(kap.id==='ty'?s.d:gun(0))},p=m=>{const e=document.createElement('p');e.className='small';e.textContent=m;return e};
+ kap.replaceChildren(p('En yakın boş saatler aranıyor…'));let c;
+ try{c=await sor(q);if(!c||kap.dataset.n!==no)return;if(c.saatler){kadro(b,c.ustalar);uygula(c);if(!saatler(s.d).length)oku();else draw()}}catch{c=null}
+ if(kap.dataset.n!==no)return;
+ const tek=u&&usta().length>1,d=document.createElement('div'),ekle=(m,k,f)=>{const e=document.createElement('button');e.type='button';e.textContent=m;if(k){const y=document.createElement('small');y.textContent=k;e.append(y)}e.onclick=f;d.append(e);return e};d.className='opts';
+ if(!Array.isArray(c?.liste)){kap.replaceChildren(p(c?.hata==='tasindi'?HATA.tasindi:'En yakın saatler şu an bulunamadı. Aşağıdan gün ve saat seçebilir ya da yeniden deneyebilirsin.'));return}
+ for(const x of c.liste){const g=new Date(x.tarih+'T00:00'),i=['Bugün','Yarın'][[iso(gun(0)),iso(gun(1))].indexOf(x.tarih)]||day(g,{day:'numeric',month:'short',weekday:'short'});
+  ekle(`${i} ${x.saat}`,x.usta&&bas(x.usta),()=>yakinSec(x,kap)).dataset.y=[x.tarih,x.saat,x.usta].join('|')}
+ if(tek)ekle('Bütün Uzmanlarda Ara','',()=>{bul(kap,'');kap.tabIndex=-1;kap.focus({preventScroll:true})}).className='hep';
+ kap.replaceChildren(p((B.length>1?isim(b)+', ':'')+(c.liste.length?`${h[0]} (${h[2]} dk) için en yakın boş saatler${u?', '+bas(u):''}. Birine dokun, uzman, gün ve saat seçilsin.`:`${h[0]} (${h[2]} dk) için önümüzdeki 60 günde uygun boş saat yok.`)),d);yakinIsaret()}
+// Önerilen saate dokununca usta, gün ve saat birlikte seçilir
+function yakinSec(x,kap){const u=usta().indexOf(x.usta);if(usta().length&&u<0)return oku();
+ if(usta().length)s.u=u;s.d=new Date(x.tarih+'T00:00');s.t=x.saat;ay=ayBasi(s.d);for(const k of['b','s','u','d','t'])onay[k]=true;yeniSecim();takvimAc(false);oku();
+ if(dar.matches)git(sonraki());else if(kap.id==='ty')$('h-t').focus({preventScroll:true})}
+$('yb').onclick=()=>bul($('yl'),usta()[s.u]||'');
+$('randevu').addEventListener('click',e=>{if(e.target.id==='tekrar')return oku();
+ const ac=e.target.closest('[data-ac]');if(ac){acik=ac.dataset.ac;sirala();return git(acik)}
+ const b=e.target.closest('[data-k]');if(!b)return;
+ const k=b.dataset.k,i=b.dataset.i,kap=b.closest('[id^=o-]').id;sec(k,i,b.textContent);
+ if(dar.matches)git(sonraki());else document.querySelector(`#${kap} [data-i="${i}"]`)?.focus({preventScroll:true});
+});
+// Her yeni seçimde eski uyarılar silinir
+function yeniSecim(){$('dn').textContent='';acik='';if(bitti){bitti=false;$('out').querySelector('.yeni')?.remove()}isaret('u');isaret('t');temizle()}
+// Seçimi işler. Hizmet listesi ve şube kartları da bunu kullanır
+function sec(k,i,saat){
+ if('bsu'.includes(k))sil($('yl'));
+ if(k==='t')s.t=saat;else if(k==='d'){if(i!==iso(s.d))s.t='';s.d=new Date(i+'T00:00');ay=ayBasi(s.d);takvimAc(false)}else{if(k==='b'&&+i!==s.b){s.u=-1;s.t=''}s[k]=+i}
+ onay[k]=true;if(k==='u')onay.b=onay.s=true;
+ yeniSecim();const once=iso(s.d);draw();if(k==='b'||k==='d'||iso(s.d)!==once)oku();
+}
+// Sayfanın altındaki listeden seçince randevu bölümüne çıkar
+for(const[id,k]of[['svc','s'],['br','b']])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;sec(k,b.dataset.sec);
+ if(dar.matches)git(sonraki(),true);else{$('h-'+(k==='b'&&B.length<2?'s':k)).focus({preventScroll:true});$('randevu').scrollIntoView()}});
+for(const a of document.querySelectorAll('.sss [href="#iptal"]'))a.addEventListener('click',()=>$('iptal').open=true);
+for(const[id,n]of[['geri',-1],['ileri',1]])$(id).addEventListener('click',()=>{ay=new Date(ay.getFullYear(),ay.getMonth()+n,1);takvimAc(true);takvim();if($(id).disabled)$('ileri').focus()});
+$('cac').addEventListener('click',()=>takvimAc(!$('cal').classList.contains('acik')));
+$('cd').addEventListener('click',()=>{const n=sonraki();acik='';sirala();git(n,true)});
+$('o-d').addEventListener('keydown',e=>{const n={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!n)return;e.preventDefault();
+ const a=[...$('o-d').children];let i=a.indexOf(document.activeElement)+n;while(a[i]?.disabled)i+=n;if(a[i])return a[i].focus();
+ const g=$(n<0?'geri':'ileri');if(g.disabled)return;g.click();[...$('o-d').querySelectorAll('button:enabled')].at(n<0?-1:0)?.focus()});
+// Sayfa uzun süre arkada kaldıysa saatleri tazeler (gece yarısı geçişi de buna girer)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-son>60000&&!$('gonder').disabled)oku()});
+for(const i of['ad','tel'])$(i).addEventListener('input',()=>{isaret(i);temizle()});
+const yaz=(m,k)=>{const p=document.createElement('p');p.textContent=m;if(k)p.className=k;$('out').append(p)};
+// Alanın altındaki hata. Boş bırakılırsa silinir
+const isaret=(i,m='')=>{$(i+'-hata').textContent=m;if($(i))$(i).setAttribute('aria-invalid',!!m)};
+// İptal kodu ekrandayken silinmez, yeni randevu gönderilince yenilenir
+const temizle=()=>{if(!$('out').querySelector('.ok'))$('out').textContent=''};
+const dugme=(m,c,f)=>{const b=document.createElement('button');b.type='button';b.className='btn '+c;b.textContent=m;b.onclick=()=>f(b);$('out').append(b)};
+// Takvim dosyası. Türkiye saati yıl boyu UTC+3
+// seri büyüyünce takvim, aynı UID'li eski kaydın yerine bunu koyar
+const ics=(v,b,kod,seri=0)=>{const x=t=>t.replace(/[\\;,]/g,'\\$&'),g=v.tarih.replace(/-/g,''),z=m=>g+'T'+ss(m).replace(':','')+'00';
+ return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Şehrazat Beauty//Randevu//TR','METHOD:PUBLISH','BEGIN:VTIMEZONE','TZID:Europe/Istanbul','BEGIN:STANDARD','DTSTART:20160907T000000','TZOFFSETFROM:+0300','TZOFFSETTO:+0300','TZNAME:+03','END:STANDARD','END:VTIMEZONE',
+  'BEGIN:VEVENT','UID:'+(kod||Date.now())+'@sehrazat','SEQUENCE:'+seri,'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;TZID=Europe/Istanbul:'+z(dk(v.saat)),'DTEND;TZID=Europe/Istanbul:'+z(dk(v.saat)+v.sure),
+  'SUMMARY:'+x('Şehrazat Beauty: '+v.hizmet),'LOCATION:'+x(isim(b)+', '+(b.adres?b.adres+', ':'')+'Torbalı, İzmir'),'DESCRIPTION:'+x((v.usta?bas(v.usta)+'. ':'')+(kod?'İptal kodun: '+kod:'')),'END:VEVENT','END:VCALENDAR'].map(l=>new Blob([l]).size>75?l.replace(/.{36}(?=.)/gu,'$&\r\n '):l).join('\r\n')+'\r\n'};
+const indir=m=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([m],{type:'text/calendar;charset=utf-8'}));a.download='randevu.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)};
+const kopyala=async(b,kod)=>{let t=false;try{await navigator.clipboard.writeText(kod);t=true}catch{const a=document.createElement('textarea');a.value=kod;$('out').append(a);a.select();try{t=document.execCommand('copy')}catch{}a.remove();b.focus()}b.textContent=t?'Kod Kopyalandı':'Kopyalanamadı, Kodu Not Al'};
+function bilet(v,b,kod){
+ yaz('Randevun Alındı','ok');yaz(`${gunAd(new Date(v.tarih+'T00:00'))}, saat ${v.saat}`,'zaman');
+ const d=document.createElement('dl');for(const[a,c]of[['Hizmet',`${v.hizmet}, ${v.sure} dk`],['Fiyat',tl(S.find(x=>x[0]===v.hizmet)[1])],[AD.u,v.usta&&bas(v.usta)],[AD.b,isim(b)],['Adres',b.adres&&b.adres+', Torbalı'],['Ad',v.ad]])if(c)for(const[e,m]of[['dt',a],['dd',c]]){const y=document.createElement(e);y.textContent=m;d.append(y)}
+ $('out').append(d);
+ if(kod){yaz('İptal kodun: '+kod,'kod');dugme('Kodu Kopyala','c',b=>kopyala(b,kod))}
+ dugme('Takvime Ekle','',()=>indir(ics(v,b,kod)));
+ if(kod)yaz('Randevunu değiştirmek veya iptal etmek için bu kod ve telefonun gerekir. Kodu sakla.','small');
+}
+const HATA={ara:'Randevun buradan alınamadı. Lütfen salonu ara.',kapali:'Bu saat çalışma saatleri dışında. Lütfen başka bir saat seç.',ileri:'En fazla 60 gün sonrasına randevu alınabilir. Daha yakın bir gün seç.',tasindi:'Bu uzman az önce şube değiştirdi. Liste yenilendi, yeniden seç.',dolu:'Bu saat az önce alındı. Lütfen başka bir saat seç.',gecmis:'Bu saat geçti. Lütfen başka bir saat seç.',cok:'Bu telefonla en fazla 3 randevu alınabilir. Salonu ara.',gecersiz:'Bilgiler kabul edilmedi. Adını ve telefonunu kontrol et.',mesgul:'Sistem yoğun, birazdan yeniden dene.'};
+$('f').addEventListener('submit',async e=>{e.preventDefault();if(bitti)return $('out').focus();
+ const once=iso(s.d);temizle();draw();if(iso(s.d)!==once)oku();
+ const tel=cep($('tel').value),h={u:usta().length&&s.u<0?'Önce uzmanını seç.':'',t:s.t?'':'Önce bir saat seç.',ad:/\p{L}/u.test($('ad').value)?'':'Adını yaz.',tel:tel?'':'Telefon numaranı kontrol et. Cep numaran 05 ile başlamalı ve 11 haneli olmalı.'};
+ if(h.u)h.t='';
+ const eksik=Object.keys(h).filter(k=>{isaret(k,h[k]);return h[k]}),ilk=eksik[0];
+ if(ilk){if(!$('out').firstChild)yaz('Randevun henüz alınmadı. '+(eksik.length>1?'Kırmızı yazan yerleri düzelt.':'Kırmızı yazan yeri düzelt.'),'err');
+  $(ilk+'-hata').scrollIntoView({block:'center'});return(ilk==='u'?$('o-u').querySelector('button'):ilk==='t'?$('o-t').querySelector('button:enabled')||$('o-d').querySelector('[aria-pressed=true]'):$(ilk))?.focus({preventScroll:true})}
+ $('out').textContent='';
+ const b=B[s.b],v={sube:b.ad,usta:usta()[s.u]||'',tarih:iso(s.d),saat:s.t,sure:S[s.s][2],hizmet:S[s.s][0],ad:adDuzelt($('ad').value),telefon:tel};
+ const ozet=`${day(s.d,uzun)}, saat ${v.saat}. ${isim(b)}${v.usta?', '+bas(v.usta):''}, ${v.hizmet.toLocaleLowerCase('tr-TR')}.`;
+ $('gonder').disabled=true;yaz('Randevun kaydediliyor…');let c;
+ try{c=await kaydet(v)}catch{c=null}
+ $('gonder').disabled=false;$('out').textContent='';
+ if(c?.tamam){bitti=true;sil($('yl'));bilet(v,b,c.kod);
+  if(!KAYIT)yaz('Deneme modu: bu kayıt yalnızca bu tarayıcıda.','small');
+  else if(b.whatsapp){const a=document.createElement('a');a.className='btn r';a.target='_blank';a.rel='noopener';a.href=`https://wa.me/${b.whatsapp}?text=${encodeURIComponent(`Merhaba, ben ${v.ad}. Siteden randevu aldım: ${ozet}`)}`;a.textContent="Salona WhatsApp'tan Haber Ver";$('out').append(a)}
+  dugme('Yeni Randevu Al','c yeni',b=>{b.remove();bitti=false;draw();git(sonraki(),true)})}
+ else yaz(c?c.kapaliGun?`Seçtiğin gün kapalı${c.neden?' ('+c.neden+')':''}. Lütfen başka bir gün seç.`:HATA[c.hata]||HATA.mesgul:'Sonuç alınamadı. Saatler yenilendi: seçtiğin saat artık doluysa randevun kaydedilmiş olabilir, salonu arayıp sor.','err');
+ if(!['mesgul','gecersiz','cok','ara'].includes(c?.hata)){s.t='';onay.d=false}oku();
+ if(c?.tamam&&dar.matches)document.querySelector('aside').scrollIntoView();else $('out').scrollIntoView({block:'nearest'});
+ if(c?.tamam)$('out').focus({preventScroll:true});
+});
+$('note').hidden=!AYAR.taslak;
+// Hiçbir hizmetin fiyatı yazılı değilse satırlarda tekrar edilmez, altta bir kez söylenir
+const fiyatli=S.some(x=>x[1]);
+{const l=gruplar.map(([g,l])=>(g?`<div><h3>${kac(g)}</h3>`:'')+`<ul>${l.map(([x,i])=>`<li><button type="button" data-sec="${i}"><span>${kac(x[0])}<small>${x[2]} dk</small></span>${fiyatli?`<strong>${tl(x[1])}</strong>`:''}</button></li>`).join('')}</ul>`+(g?'</div>':'')).join('');
+$('svc').innerHTML=gruplar.length>1?`<div class="gr">${l}</div>`:l;
+const t=B.find(x=>x.telefon)?.telefon;$('fn').hidden=fiyatli;$('fn').innerHTML='Fiyat bilgisi için '+(t?`salonu ara: <a href="tel:${t.replace(/[^0-9+]/g,'')}">${kac(t)}</a>`:'salona sor.')}
+// Şubenin şu anki durumu. Ziyaretçi nerede olursa olsun Türkiye saatine bakılır
+const durum=(x,z=new Date())=>{
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Istanbul',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(z).map(a=>[a.type,a.value]));
+ const gn=i=>new Date(p.year,p.month-1,+p.day+i),kp=i=>x.kapali.includes(gn(i).getDay())||kapaliBul(KG,x.ad,iso(gn(i))),m=p.hour*60+ +p.minute,k=kp(0),acik=!k;
+ if(acik&&m>=dk(x.ac)&&m<dk(x.kapa))return['Şu An Açık',`Kapanış: ${x.kapa}`,true];
+ const ad=acik?'Şu An Kapalı':'Bugün Kapalı'+(k.neden?` (${k.neden})`:'');
+ for(let i=acik&&m<dk(x.ac)?0:1;i<=60;i++)if(!kp(i))return[ad,`Açılış: ${['bugün','yarın'][i]||(i<7?G[gn(i).getDay()]:day(gn(i),{day:'numeric',month:'long'}))} ${x.ac}`];
+ return[ad,'']};
+const durumYaz=()=>B.forEach((x,i)=>{const e=$('dr'+i),[a,b,c]=durum(x);e.textContent=a+(b?'. '+b:'');e.classList.toggle('acik',!!c)});
+$('br').innerHTML=B.map((x,i)=>`<div><h3>${kac(isim(x))}</h3><p class="dr" id="dr${i}"></p><p>${kac(x.adres||'Adres eklenecek')}<br>Torbalı, İzmir</p><p id="sa${i}"></p><div class="lnk">${x.adres?`<a target="_blank" rel="noopener" href="${kac(x.harita||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Şehrazat Beauty, '+x.adres+', Torbalı, İzmir'))}">Yol Tarifi</a>`:''}${x.telefon?`<a href="tel:${x.telefon.replace(/[^0-9+]/g,'')}">Ara: ${kac(x.telefon)}</a>`:''}${x.whatsapp?`<a target="_blank" rel="noopener" href="https://wa.me/${kac(x.whatsapp)}">WhatsApp</a>`:''}${x.yorum?`<a target="_blank" rel="noopener" href="${kac(x.yorum)}">Google'da Yorum Yaz</a>`:''}</div><button type="button" class="btn r" data-sec="${i}">Randevu Al</button></div>`).join('');
+// Şube kartındaki çalışma saati ve arama motorlarına verilen saat, kayıttan yeni saat gelince yenilenir
+let ld;const saatYaz=()=>{B.forEach((x,i)=>$('sa'+i).textContent=`${x.kapali.length?x.kapali.map(g=>G[g]).join(', ')+' kapalı, diğer günler':'Her gün'} ${x.ac} - ${x.kapa}`);ld?.()};
+saatYaz();durumYaz();setInterval(durumYaz,30000);
+// Arama motorları için işletme bilgisi. Saatler taslakta örnek olduğundan yalnızca yayında eklenir
+{const e=document.createElement('script');e.type='application/ld+json';ld=()=>
+e.textContent=JSON.stringify({'@context':'https://schema.org','@graph':B.filter(x=>x.adres).map(x=>({'@type':'BeautySalon',name:isim(x),
+ address:{'@type':'PostalAddress',streetAddress:x.adres,addressLocality:'Torbalı',addressRegion:'İzmir',addressCountry:'TR'},
+ telephone:x.telefon?'+90 '+x.telefon.replace(/^0/,''):undefined,hasMap:x.harita||undefined,url:/^http/.test(location.protocol)?location.origin+location.pathname:undefined,
+ sameAs:[document.querySelector('footer [href*="instagram.com"]').href],
+ openingHoursSpecification:AYAR.taslak?undefined:{'@type':'OpeningHoursSpecification',dayOfWeek:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].filter((_,i)=>!x.kapali.includes(i)),opens:x.ac,closes:x.kapa}}))});
+ld();document.head.append(e)}
+if(AYAR.fotograflar.length){$('ph').hidden=false;$('ph').innerHTML=AYAR.fotograflar.map(f=>`<img src="${kac(f)}" alt="Şehrazat Beauty'den bir çalışma" loading="lazy">`).join('')}
+// Kampanya bandı. Taslakta boşken yerini gösterir
+{const k=AYAR.kampanya,m=k.metin&&(!k.bitis||iso(gun(0))<=k.bitis)?k.metin:!k.metin&&AYAR.taslak?'Örnek: Kampanya duyurusu burada görünür':'';$('kmp').hidden=!m;$('kmp').textContent=m}
+// Öncesi ve sonrası. Fotoğraf yoksa taslakta küçük bir örnek görünür, yayında bölüm hiç çıkmaz
+{const g=AYAR.galeri;$('galeri').hidden=!g.length&&!AYAR.taslak;
+$('gal').innerHTML=g.length?g.map(x=>Object.fromEntries(Object.entries(x).map(([a,b])=>[a,kac(b)]))).map((x,i)=>`<figure><div class="cmp"><img src="${x.sonra}" alt="Sonrası: ${x.ad}" loading="lazy"><img class="a" src="${x.once}" alt="Öncesi: ${x.ad}" loading="lazy"><i></i><input type="range" id="gx${i}" min="0" max="100" value="50" aria-label="${x.ad}: öncesi ve sonrası arasında kaydır"></div><figcaption>${x.ad}</figcaption></figure>`).join(''):'<div class="ornek"><i></i><p><strong>Örnek Alan</strong><br>İzin veren müşterilerin fotoğrafları buraya gelecek.</p></div>';
+$('gal').addEventListener('input',e=>e.target.parentElement.style.setProperty('--x',e.target.value+'%'))}
+// Müşteri kendi randevusunu iptal kodu ve telefonuyla görür, başka saate taşır ya da iptal eder
+const de=(m,h)=>{$('ic').textContent=m;$('ic').className=h?'err':''};
+const KOD_HATA={...HATA,yok:'Bu kod ve telefonla bir randevu bulunamadı. Kodu kontrol et, olmazsa salonu ara.',ayni:'Randevun zaten o gün ve saatte.',gecti:HATA.gecmis,gecmis:'Saati geçmiş randevu değiştirilemez ve iptal edilemez.'};
+const kodHata=c=>de(c?c.kapaliGun?'O gün kapalı. Başka bir gün seç.':KOD_HATA[c.hata]||HATA.mesgul:'Sonuç alınamadı. İnternetini kontrol edip yeniden dene.',1);
+const yolla=async(islem,v)=>{try{return KAYIT?await gonder({...v,islem}):deneme[islem](v)}catch{return null}};
+const kimlik=()=>{const tel=cep($('itel').value);$('itel').removeAttribute('aria-invalid');if(tel)return{kod:$('ikod').value.replace(/\s/g,''),telefon:tel};
+ $('itel').setAttribute('aria-invalid','true');$('itel').focus();de('Telefon numaranı kontrol et. Cep numaran 05 ile başlamalı ve 11 haneli olmalı.',1)};
+const rdKapat=()=>{$('rd').hidden=true;$('rd').replaceChildren()};
+for(const i of['ikod','itel']){$(i).addEventListener('input',()=>{rdKapat();de('')});
+ $(i).addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('ib').hidden){e.preventDefault();$('ib').click()}})} // Enter iptal etmez, randevuyu gösterir
+$('ib').addEventListener('click',async()=>{if(!$('fi').reportValidity())return;const v=kimlik();if(!v)return;
+ $('ib').disabled=true;rdKapat();de('Randevun aranıyor…');const c=await yolla('bul',v);$('ib').disabled=false;
+ const n=kimlik();if(!n||n.kod!==v.kod||n.telefon!==v.telefon)return;if(!c?.tamam)return kodHata(c);de('');goster(v,c)});
+function goster(v,r){
+ const rd=$('rd'),b=B.find(x=>x.ad===r.sube),ek=(t,m,k,kap=rd)=>{const e=document.createElement(t);if(m)e.textContent=m;if(k)e.className=k;kap.append(e);return e};
+ rd.hidden=false;ek('p',`${gunAd(new Date(r.tarih+'T00:00'))}, saat ${r.saat}`,'zaman');ek('p',[r.hizmet,r.sure+' dk',r.usta&&bas(r.usta),b?isim(b):bas(r.sube)].filter(Boolean).join(', '));rd.focus({preventScroll:true});
+ if(!b)return ek('p','Bu randevu başka bir işletmeden alınmış. Saatini o işletmenin sayfasından değiştirebilirsin.');
+ const gunler=[...Array(61)].map((_,i)=>gun(i)).filter(d=>saatler(d,b,r.sure).length);
+ if(!gunler.length)return ek('p','Bu randevu için uygun gün yok. Lütfen salonu ara.');
+ const l=ek('label','Yeni gün'),g=ek('select','','',l),kap=ek('div','','opts'),tg=ek('div','','tg',kap),n=ek('p','','small'),t=ek('button','Randevuyu Taşı','btn');n.setAttribute('aria-live','polite');tg.setAttribute('role','group');tg.ariaLabel='Yeni saat';
+ g.append(...gunler.map(d=>new Option(gunAd(d),iso(d))));if(gunler.some(d=>iso(d)===r.tarih))g.value=r.tarih;t.type='button';let saat='',no=0;
+ // Seçilen günün boş saatleri. Taşınan randevunun kendi saati boş sayılır, yalnızca şimdiki başlangıcı gösterilmez
+ const oku1=async()=>{const k=++no,tarih=g.value;saat='';t.disabled=true;tg.replaceChildren();n.textContent='Boş saatler kontrol ediliyor…';let c;
+  try{c=await getir({sube:b.ad,tarih});uygula(c)}catch{c=null}if(k!==no)return;
+  if(!c)return n.textContent='Boş saatler şu an okunamıyor. İnternetini kontrol edip günü yeniden seç.';
+  const o=tarih===r.tarih,d=c.dolu.filter(x=>x.usta===r.usta&&!(o&&x.bas===dk(r.saat))),bos=saatler(new Date(tarih+'T00:00'),b,r.sure).filter(x=>!(o&&x===r.saat)&&!d.some(y=>cakisir(dk(x),r.sure,y)));
+  n.textContent=bos.length?'Yalnızca boş saatler görünür.':'Bu günde boş saat yok. Başka bir gün seç.';
+  for(const x of bos){const e=ek('button',x,'',tg);e.type='button';e.ariaPressed='false';e.onclick=()=>{saat=x;for(const y of tg.children)y.ariaPressed=String(y===e);t.disabled=false}}};
+ g.onchange=()=>{de('');oku1()};oku1();
+ t.onclick=async()=>{t.disabled=g.disabled=true;de('Randevun taşınıyor…');const c=await yolla('degistir',{...v,tarih:g.value,saat});g.disabled=false;
+  if(!c?.tamam){kodHata(c?.hata==='gecmis'?{hata:'gecti'}:c?.hata==='basladi'?{hata:'gecmis'}:c);if(!c||['yok','basladi'].includes(c.hata))rdKapat();else oku1();$('ic').scrollIntoView({block:'nearest'});return}
+  rdKapat();$('out').textContent='';bitti=false;de(`Randevun taşındı. Yeni zamanı: ${day(new Date(c.tarih+'T00:00'),uzun)}, saat ${c.saat}. İptal kodun aynı kaldı. Takvimine eklediysen yeni dosyayı da ekle, eski kayıt durursa onu sil.`);
+  const y=ek('button','Takvimimi Güncelle','btn',$('ic'));y.type='button';y.onclick=()=>indir(ics({...r,tarih:c.tarih,saat:c.saat},b,v.kod.toUpperCase(),Date.now()/6e4|0));y.focus({preventScroll:true});$('ic').scrollIntoView({block:'nearest'});oku()}
+}
+$('fi').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter,v=kimlik();if(!v)return;
+ // Taşıma düğmesinin hemen altındayken yanlış dokunuşa karşı bir kez sorar
+ if(!$('rd').hidden&&!b.dataset.e){const y=b.textContent;b.dataset.e=1;b.textContent='Emin misin? '+y;setTimeout(()=>{delete b.dataset.e;b.textContent=y},5000);return}
+ b.disabled=true;de('İptal ediliyor…');const c=await yolla('iptal',v);b.disabled=false;
+ if(!c?.tamam)return kodHata(c);
+ e.target.reset();rdKapat();$('out').textContent='';bitti=false;de(`${day(new Date(c.tarih+'T00:00'),uzun)}, saat ${c.saat} randevun iptal edildi. Takvimine eklediysen oradan da sil.`);oku()});
+oku();
+}</script></body></html>
