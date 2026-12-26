@@ -21,6 +21,7 @@
 <div class="baslik"><h2 id="bas"></h2><button id="haftab" class="ince" hidden>Hafta</button><button id="gelirb" class="ince" hidden>Gelir</button><button id="yazdir" class="ince">Yazdır</button><button id="yenile" class="ince">Yenile</button></div>
 <div id="hafta" hidden></div>
 <div id="ozet"></div>
+<button id="yarinb" hidden>Yarınkileri Hatırlat</button>
 <div id="bosluk" role="group" aria-label="Boş saatler" hidden></div>
 <div class="suz"><input id="ara" type="search" placeholder="Ad veya Telefon Ara" aria-label="Bu günün listesinde ad veya telefon ara" autocomplete="off"><button id="suzb" aria-expanded="false" aria-controls="suzler">Süz</button><div id="suzler"><select id="fs" aria-label="Şubeye göre süz"></select><select id="fu" aria-label="Çalışana göre süz"></select><button id="gorunum">Çalışana Göre</button></div></div>
 <ul id="liste"></ul>
@@ -34,6 +35,7 @@
 <label>Hizmet<select id="eh2"></select></label><label id="ehl" hidden>Hizmetin Adı<input id="eh" maxlength="40"></label>
 <div class="iki"><label>Şube<select id="es"></select></label><label>Çalışan<select id="eu"></select></label><label>Saat<input id="et" type="time" required></label><label>Süre<select id="ed"><option value="30">30 dk</option><option value="60">60 dk</option><option value="90">90 dk</option><option value="120">120 dk</option></select></label><label>Ad<input id="ea" required maxlength="40"></label><label>Telefon (İsteğe Bağlı)<input id="ep" type="tel" maxlength="20"></label></div>
 <button class="g">Randevuyu Ekle</button></form></details>
+<details id="yarink"><summary>Yarınkileri Hatırlat</summary><div id="yarind"><p>Dokununca WhatsApp hazır mesajla açılır. Göndermek için orada Gönder'e bas. Buradaki işaret mesajın açıldığını gösterir, gittiğini değil.</p><div id="yarinl"></div></div></details>
 <details id="gelirk" hidden><summary>Gelir Raporu</summary><div id="gelir"><div class="s" role="group" aria-label="Raporun süresi"><button type="button" data-t="gun">Gün</button><button type="button" data-t="hafta">Hafta</button><button type="button" data-t="ay">Ay</button></div>
 <div class="gnav"><button type="button" id="gonce" aria-label="Önceki">‹</button><b id="gad" aria-live="polite"></b><button type="button" id="gsonra" aria-label="Sonraki">›</button></div><div id="gsonuc"></div>
 <p class="kayitnot">Tutarlar tahmindir. Bugünkü fiyat listesiyle hesaplanır, indirim ve bahşiş girmez.</p></div></details>

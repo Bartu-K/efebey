@@ -48,7 +48,7 @@ main.in{max-width:1320px;padding-top:10px}#gir{max-width:520px;margin:12px auto}
 #liste .grup{margin-bottom:16px;background:var(--kagit);border:1px solid var(--line);border-radius:6px;overflow:hidden}.grup h3{margin:0;padding:9px 12px;background:var(--kraft);font:500 22px/1.2 Jost,sans-serif}.grup h3 small{font:15px/1.4 Figtree,system-ui,sans-serif}
 #liste .grup li:first-child{border-top:0}.kayityok{padding:12px}
 /* Hafta görünümü: her çalışanın adı üstte, altında yedi gün */
-#sol.haftada>:is(#ozet,#bosluk,.suz,#liste),.haftada #yazdir{display:none!important}
+#sol.haftada>:is(#yarinb,#ozet,#bosluk,.suz,#liste),.haftada #yazdir{display:none!important}
 .baslik .ince{white-space:nowrap}#hafta{margin:8px 0 20px}#hafta .s{justify-content:space-between}#hafta table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:2px;margin:8px 0}
 #hafta caption{padding-bottom:4px;text-align:left;font-size:15px}#hafta thead button{flex-direction:column;width:100%;min-height:52px;padding:4px 0;font-size:15px;line-height:1.2}#hafta thead th{padding:0}
 #hafta button[aria-current]{border:2.5px solid var(--gold)}#hafta tbody th{padding:10px 4px 2px;text-align:left;font-size:16px}#hafta tbody th small{font-size:15px;font-weight:400}
@@ -73,3 +73,6 @@ main.in{max-width:1320px;padding-top:10px}#gir{max-width:520px;margin:12px auto}
 #gsonuc dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}#gsonuc dl div{padding:10px 12px;background:var(--bg);border-radius:4px}#gsonuc dl .adet{grid-column:1/-1;background:var(--ink);color:#fffaf0}#gsonuc dt{font-size:15px}#gsonuc dd{margin:0;font-size:15px}#gsonuc dt+dd{font:500 22px/1.2 Jost,sans-serif}#gsonuc .adet dt+dd{font-size:34px;color:var(--acik)}
 #gsonuc table{width:100%;margin-top:16px;border-collapse:collapse;font-size:15px}#gsonuc caption{padding-bottom:4px;text-align:left;font-weight:700;font-size:17px}#gsonuc :is(th,td){padding:7px 0;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}#gsonuc th{text-align:left;font-weight:600;overflow-wrap:anywhere}#gsonuc td{padding-left:10px;white-space:nowrap}
 #gsonuc .fiyatsiz{margin:10px 0 0;font-size:15px}#gelir .kayitnot{padding:0;margin:14px 0 0}
+/* Yarınkileri Hatırlat */
+#yarinb{width:100%;margin:0 0 10px}#yarind{padding:0 16px 16px}#yarind p{margin:4px 0 8px}#yarind .gunad{margin-top:12px;font:500 22px/1.2 Jost,sans-serif}#yarind .say{font-weight:700}
+#yarind ul{list-style:none;margin:0 0 8px;padding:0}#yarind li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}#yarind li div{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}#yarind li small{display:block;font-size:15px}#yarind li .b{flex:none;min-height:44px;font-size:15px}#yarind li.acildi b{font-weight:500}#yarind .g{background:var(--gold);border-color:var(--gold)}

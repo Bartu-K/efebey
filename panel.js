@@ -7,7 +7,7 @@ const bas=x=>x.replace(/(^|\s)(\p{Ll})/gu,(m,a,b)=>a+b.toLocaleUpperCase('tr-TR'
 const ss=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 const DEN={'Efebey':{'Mithatpaşa':['1. usta','2. usta'],'Necati Doğanoğlu':['3. usta','4. usta'],'Cumhuriyet':['5. usta','6. usta']},'Şehrazat Beauty':{'Şehrazat Beauty':['1. uzman','2. uzman']}};
 let gruplu=!ROL&&matchMedia('(min-width:1000px)').matches;try{const g=localStorage.getItem('panel-gorunum');if(!ROL&&g)gruplu=g==='1'}catch{}
-let sifre='',kim='',subeler={},saatler=null,kapaliGunler=[],liste=[],gun=iso(new Date()),bugunku=gun,sira=0,agKoptu=false,bekliyor=false,surum=0,tas=null,hafta='';const acilan=new Set(); // hatırlatması açılan kayıtlar. tas: taşınan randevu, hafta: haftalık görünüm açıksa o haftanın pazartesisi
+let sifre='',kim='',subeler={},saatler=null,kapaliGunler=[],liste=[],gun=iso(new Date()),bugunku=gun,sira=0,agKoptu=false,bekliyor=false,surum=0,tas=null,hafta=''; // tas: taşınan randevu, hafta: haftalık görünüm açıksa o haftanın pazartesisi
 const HATA={sifre:ROL?'Giriş yapılamadı. Şifre yanlış olabilir, şuben değişmiş olabilir ya da yöneticin henüz şifre vermemiştir.':'Şifre yanlış.',kilit:'Çok fazla yanlış deneme oldu. Daha önce giriş yaptığın cihazdan girebilirsin ya da 15 dakika sonra yeniden dene.',erken:'Randevu saati gelmeden bu işaret konamaz.',dolu:'O saat dolu.',kapaligun:'Bu gün kapalı. Kapalı güne yalnızca yönetim randevu ekleyebilir.',zatenkapali:'Bu günler zaten kapalı.',yetki:'Ustalar yalnızca bugünün molasını değiştirebilir.',sonusta:'Bu şubenin tek ustası. Önce buraya başka bir usta geçir.',ayniad:'O şubede aynı adda biri var.',gecersiz:'Bilgileri kontrol et.',ayni:'Randevu zaten o gün ve saatte.',gecmis:'Geçmiş bir saate taşınamaz.',izinli:ROL?'O gün izinlisin. İzni yalnızca yönetim kaldırır.':'Çalışan o gün izinli. Önce o günün listesinden izni kaldır.',eskikayit:'Geçmiş günün randevusu ve gelmedi işaretli randevu taşınamaz.',yok:'Bu kayıt değişmiş. Liste yenilendi.',mesgul:'Sistem yoğun, yeniden dene.'};
 const mesaj=(x,h)=>{$('m').replaceChildren();if(!x)return;const k=el('button','×');k.type='button';k.ariaLabel='Mesajı Kapat';k.onclick=()=>mesaj();const d=el('div',null,'m'+(h?' h':''));d.append(el('span',x),k);$('m').append(d)};
 /* Hatalı alanı işaretler, yazmaya başlayınca işaret kalkar */
@@ -85,6 +85,12 @@ const emin=d=>{if(d.dataset.e)return true;const y=d.textContent,c=d.className,a=
 const satirBul=x=>{const y=liste.find(y=>y.saat===x.saat&&y.sube===x.sube&&y.usta===x.usta);return y&&[...document.querySelectorAll('#liste [data-i]')].find(z=>z.dataset.i===y.imza)},odakla=x=>satirBul(x)?.focus({preventScroll:true});
 /* Hazır mesajı açar, göndermez */
 const waAc=(tel,m)=>{const w=el('a',"WhatsApp'tan Haber Ver",'b');w.target='_blank';w.rel='noopener noreferrer';w.href=`https://wa.me/9${tel}?text=${encodeURIComponent(m)}`;w.onclick=()=>{w.textContent='WhatsApp Açıldı ✓'};return w};
+/* Hatırlatması açılan kayıtlar bu cihazda günüyle saklanır, geçen günler atılır. Ad ve telefon yazılmaz, yalnızca kısa bir özet durur. */
+const ACK='hatirlatma-acilan',acilanlar=()=>{try{return JSON.parse(localStorage.getItem(ACK))||{}}catch{return{}}},ozetNo=x=>{let h=5381;for(const c of kim+x.imza)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)},acildi=x=>ozetNo(x) in acilanlar();
+const acildiYaz=(x,t)=>{const b=iso(new Date());try{localStorage.setItem(ACK,JSON.stringify({...Object.fromEntries(Object.entries(acilanlar()).filter(y=>y[1]>=b)),[ozetNo(x)]:t}))}catch{}};
+/* Hazır hatırlatma mesajı. Adres dokununca yeniden kurulur: sayfa gece açık kaldıysa "yarın" sözü eskimesin. t: randevunun günü */
+const waHatirlat=(x,t,sonra)=>{const w=el('a',null,'b'),yaz=y=>{w.textContent=y;w.ariaLabel=`${y}: ${x.ad||'Adsız'}, ${x.saat}`},kur=()=>{const b=iso(new Date()),ne=t===b?'bugün':t===kay(b,1)?'yarın':uz(t);w.href=`https://wa.me/9${x.telefon}?text=${encodeURIComponent(`Merhaba ${x.ad}, ${ne} saat ${x.saat} randevunuzu hatırlatmak isteriz. ${yerAdi(x.sube)}. Gelemeyecekseniz lütfen bize haber verin.`)}`};
+ w.target='_blank';w.rel='noopener noreferrer';yaz(acildi(x)?'WhatsApp Açıldı ✓':'WhatsApp Hatırlat');kur();w.onclick=()=>{kur();acildiYaz(x,t);yaz('WhatsApp Açıldı ✓');sonra()};return w};
 const yerAdi=sube=>sube===kim?kim:`${kim} ${sube} Şubesi`;
 function satir(x,grup,sira){
   const b=iso(new Date()),gecti=bitti(x),bs=deneme.bas(x.saat),su=gun===b&&!x.kapali&&bs<=simdi()&&!gecti,sirada=randevu(x)&&bs===sira;
@@ -97,10 +103,7 @@ function satir(x,grup,sira){
   if(x.gelmeme)k.append(el('small',`Bu numara toplam ${x.gelmeme} kez gelmedi.`));
   if(!x.kapali&&x.telefon){
    const a=el('a','Ara','b');a.href='tel:'+x.telefon;a.ariaLabel=`Ara: ${x.ad||'Adsız'}, ${x.telefon}`;s.append(a);
-   if(gun>=b&&!gecti&&!x.gelmedi){const w=el('a',acilan.has(x.imza)?'WhatsApp Açıldı ✓':'WhatsApp Hatırlat','b');w.target='_blank';w.rel='noopener noreferrer';
-    const yer=yerAdi(x.sube),ne=gun===b?'bugün':gun===kay(b,1)?'yarın':uz(gun);
-    w.href=`https://wa.me/9${x.telefon}?text=${encodeURIComponent(`Merhaba ${x.ad}, ${ne} saat ${x.saat} randevunuzu hatırlatmak isteriz. ${yer}. Gelemeyecekseniz lütfen bize haber verin.`)}`;
-    w.onclick=()=>{acilan.add(x.imza);w.textContent='WhatsApp Açıldı ✓'};s.append(w)}}
+   if(gun>=b&&!gecti&&!x.gelmedi)s.append(waHatirlat(x,gun,()=>yarinCiz()))}
   if(ROL&&x.kapali){k.append(el('small','İzin gününü yalnızca yönetim değiştirir.'));li.append(k);return li}
   if(ROL&&x.mola&&gun!==b){k.append(el('small','Sonraki günlerin molasını yalnızca yönetim değiştirir.'));li.append(k);return li}
   const tek=x.kapali||x.mola,d=el('button',x.kapali?'Yeniden Aç':x.mola?'Bu Günkünü Kaldır':'Sil');d.onclick=async()=>{
@@ -123,7 +126,7 @@ function satirlar(l,grup){const sira=siradaki(l),g=l.filter(bitti),k=l.filter(x=
  if(gun<iso(new Date()))return l.map(y);
  return[...k.filter(x=>!x.kapali),...k.filter(x=>x.kapali)].map(y).concat(g.length?[el('li',`Geçen ${g.length} Kayıt`,'ayrac'),...g.map(y)]:[])}
 /* O gün o şube neden kapalı: kapalı gün kaydı, haftalık kapalı gün ya da undefined */
-const kapaliMi=sube=>kapaliBul(kapaliGunler,sube,gun)||(saatler?.[sube]?.kapali.includes(tar(gun).getDay())?{neden:'haftalık kapalı gün'}:undefined);
+const kapaliMi=(sube,t=gun,kg=kapaliGunler)=>kapaliBul(kg,sube,t)||(saatler?.[sube]?.kapali.includes(tar(t).getDay())?{neden:'haftalık kapalı gün'}:undefined);
 /* Ustanın en az 30 dakikalık boş aralıkları, açılıştan kapanışa kadar. Google'daki kod eskiyse saat bilinmez, yalnızca iki kaydın arası gösterilir. */
 function bosluklar(l){const b=iso(new Date()),c=[];if(gun<b)return c;
  for(const[sube,us]of Object.entries(subeler))for(const usta of kapaliMi(sube)?[]:us){if($('fs').value&&$('fs').value!==sube||$('fu').value&&$('fu').value!==usta)continue;const k=l.filter(x=>x.sube===sube&&x.usta===usta),y=saatler?.[sube];if(k.some(x=>x.kapali))continue;
@@ -161,7 +164,7 @@ function ciz(){
  const od=document.activeElement,oi=od?.closest('#liste [data-i]')?.dataset.i,on=oi&&[...od.closest('li').querySelectorAll('a,button')].indexOf(od);
  const fs=$('fs').value,fu=$('fu').value,q=$('ara').value.trim(),hep=liste.filter(x=>(!fs||x.sube===fs)&&(!fu||x.usta===fu)),l=q?hep.filter(x=>bulunan(x,q)):hep;
  if(!hafta)$('bas').textContent=uz(gun);ozetle(hep);baskiHazirla(hep);
- if(!ROL){const n=!!fs+!!fu;$('suzb').textContent=n?`Süz (${n})`:'Süz';$('gorunum').setAttribute('aria-pressed',gruplu);$('fs').hidden=Object.keys(subeler).length<2}
+ if(!ROL){const n=!!fs+!!fu;$('suzb').textContent=n?`Süz (${n})`:'Süz';$('gorunum').setAttribute('aria-pressed',gruplu);$('fs').hidden=Object.keys(subeler).length<2;$('yarinb').hidden=gun!==kay(b,1)||!liste.some(x=>randevu(x)&&x.telefon)}
  $('liste').className=!ROL&&gruplu?'gruplu':'';
  if(!l.length){
   if(q)durum(`"${q}" bu günün listesinde yok.`,'Arama yalnızca seçili güne bakar. Başka güne geçersen arama açık kalır.','Aramayı Temizle',()=>{$('ara').value='';ciz();$('ara').focus()});
@@ -230,8 +233,8 @@ if(!ROL){$('haftab').onclick=()=>hafta?git(gun):haftaAc(pazartesi(gun));$('hafta
 async function yukle(){const n=++sira,c=await iste('liste',{tarih:gun});if(n!==sira)return c;
  if(!c.tamam){if(c.hata==='sifre'||c.hata==='kilit')cikis();else if(bekliyor){$('bas').textContent=uz(gun)+': yüklenemedi';durum('Liste yüklenemedi.','İnternet gelince kendiliğinden de yeniden denenir.','Yeniden Dene',()=>git(gun))}hata(c);agKoptu=c.hata==='ag';return c}
  if(agKoptu){agKoptu=false;mesaj()}if(c.cihaz)try{localStorage.setItem(cihazAdi(),c.cihaz)}catch{}
- kim=c.isletme;surum=c.surum||0;liste=c.liste;saatler=c.saatler||null;kapaliGunler=c.kapaliGunler||[];if(!ROL){$('kapalik').hidden=!saatler;$('haftab').hidden=surum<8;$('gelirb').hidden=$('gelirk').hidden=surum<11}$('ad').textContent=ROL?`${bas(ben.usta)}, ${ben.sube}`:kim+' Yönetim Paneli';document.title=$('ad').textContent;document.body.dataset.isletme=kim==='Efebey'?'efebey':'sehrazat';if(!ROL){const g=new Set(c.girisler);$('girisler').replaceChildren(...Object.entries(c.subeler).flatMap(([s,u])=>u.map(x=>el('li',`${bas(x)}, ${s}: ${g.has(s+'|'+x)?'girişi açık':'şifre verilmedi'}`))))}const yeni=JSON.stringify(c.subeler)!==JSON.stringify(subeler);subeler=c.subeler;if(yeni)kur();$('gir').hidden=true;$('ic').hidden=$('cik').hidden=false;bekle(false);ciz();if(hafta)haftaGetir();return c}
-function cikis(){sira++;delete document.body.dataset.isletme;tasiKapat();haftaKapat();bekle(false);$('ara').value='';for(const i of['ozet','bosluk','baski'])$(i).replaceChildren();sifre='';liste=[];subeler={};if(!KAYIT)kim='';try{sessionStorage.removeItem(SK)}catch{}if($('sifre'))$('sifre').value='';$('liste').replaceChildren();$('gir').hidden=false;$('ic').hidden=$('cik').hidden=true;$('ad').textContent=document.title=BASLIK;for(const i of['haber','engelli','gunluk','kapali','gsonuc'])$(i)?.replaceChildren();for(const i of['engellik','gunlukk','kapalik','gelirk'])if($(i))$(i).open=false;mesaj();if(ROL)ustaListesi()}
+ kim=c.isletme;surum=c.surum||0;liste=c.liste;saatler=c.saatler||null;kapaliGunler=c.kapaliGunler||[];if(!ROL){$('kapalik').hidden=!saatler;$('haftab').hidden=surum<8;$('gelirb').hidden=$('gelirk').hidden=surum<11}$('ad').textContent=ROL?`${bas(ben.usta)}, ${ben.sube}`:kim+' Yönetim Paneli';document.title=$('ad').textContent;document.body.dataset.isletme=kim==='Efebey'?'efebey':'sehrazat';if(!ROL){const g=new Set(c.girisler);$('girisler').replaceChildren(...Object.entries(c.subeler).flatMap(([s,u])=>u.map(x=>el('li',`${bas(x)}, ${s}: ${g.has(s+'|'+x)?'girişi açık':'şifre verilmedi'}`))))}const yeni=JSON.stringify(c.subeler)!==JSON.stringify(subeler);subeler=c.subeler;if(yeni)kur();$('gir').hidden=true;$('ic').hidden=$('cik').hidden=false;bekle(false);ciz();if(hafta)haftaGetir();if(gun===yarinGun)yarinCiz(c);return c}
+function cikis(){sira++;delete document.body.dataset.isletme;tasiKapat();haftaKapat();bekle(false);$('ara').value='';for(const i of['ozet','bosluk','baski'])$(i).replaceChildren();sifre='';liste=[];subeler={};if(!KAYIT)kim='';try{sessionStorage.removeItem(SK)}catch{}if($('sifre'))$('sifre').value='';$('liste').replaceChildren();$('gir').hidden=false;$('ic').hidden=$('cik').hidden=true;$('ad').textContent=document.title=BASLIK;for(const i of['haber','engelli','gunluk','kapali','gsonuc','yarinl'])$(i)?.replaceChildren();for(const i of['engellik','gunlukk','kapalik','gelirk','yarink'])if($(i))$(i).open=false;mesaj();if(ROL)ustaListesi()}
 $('gir').onsubmit=async e=>{e.preventDefault();mesaj('Giriş yapılıyor…');sifre=$('sifre')?.value||'';if(ROL)ben={sube:$('bs').value,usta:$('bu').value};if(ROL&&!KAYIT)kim=DEN.Efebey[ben.sube]?'Efebey':'Şehrazat Beauty';const g=e.submitter;if(g)g.disabled=true;const c=await yukle();if(g)g.disabled=false;if(c.tamam){mesaj();try{sessionStorage.setItem(SK,sifre);if(ROL)localStorage.setItem('usta-ben',JSON.stringify(ben))}catch{}}};
 if(!ROL)$('sec').onclick=e=>{if(e.target.dataset.d){kim=e.target.dataset.d;yukle()}};
 $('cik').onclick=cikis;
@@ -289,7 +292,7 @@ if(!ROL)$('girisver').onsubmit=async e=>{e.preventDefault();const b=e.submitter,
 if(!ROL)$('kapat').onsubmit=async e=>{e.preventDefault();const b=e.submitter,g=Math.min(30,Math.max(1,+$('kg').value|0)),ilk=gun,sube=$('ks').value,usta=$('ku').value;let r=0;if(gun<iso(new Date()))return mesaj(GECMIS,1);b.disabled=true;
  for(let i=0;i<g;i++){mesaj(`İzin yazılıyor: ${i+1}/${g}`);const c=await iste('kapat',{tarih:kay(ilk,i),sube,usta});if(!c.tamam){b.disabled=false;await yukle();return mesaj(`${i} gün izin yazıldı, sonra hata oldu. Yeniden dene.`,1)}r+=c.randevu}
  b.disabled=false;await yukle();mesaj(`${bas(usta)} ${g===1?uz(ilk)+' günü':uz(ilk)+' gününden başlayarak '+g+' gün'} izinli.`+(r?` Dikkat: bu günlerde önceden alınmış ${r} randevu var, silinmedi. Müşterileri ara.`:''),!!r)};
-setInterval(()=>{const b=iso(new Date());if(b!==bugunku){if(gun===bugunku)gun=b;bugunku=b} // gece yarısı yeni güne geçer
+setInterval(()=>{const b=iso(new Date());if(b!==bugunku){if(gun===bugunku)gun=b;bugunku=b;yarin()} // gece yarısı yeni güne geçer
  if(!document.hidden&&!$('ic').hidden&&!document.querySelector('#liste .k'))hafta?haftaGetir():yukle()},60000);
 if(!KAYIT){$('den').hidden=false;$('den').textContent='Deneme modu: kayıtlar bu tarayıcıda kalır.';if(!ROL)$('sec').hidden=false;$('sf').remove()}
 else if(!ROL){try{sifre=sessionStorage.getItem(SK)||''}catch{}if(sifre)yukle()}
@@ -299,6 +302,19 @@ async function ustaListesi(){let s;try{s=KAYIT?(await(await fetch(KAYIT+'?ne=ust
  const u=()=>doldur($('bu'),s[$('bs').value]);doldur($('bs'),Object.keys(s));if(s[ben.sube])$('bs').value=ben.sube;u();if(s[$('bs').value].includes(ben.usta))$('bu').value=ben.usta;$('bs').onchange=u;$('girb').disabled=false;
  if(KAYIT){try{sifre=sessionStorage.getItem(SK)||''}catch{}if(sifre&&ben.usta)yukle()}}
 if(ROL)ustaListesi();
+/* Yarınkileri Hatırlat: yarının müşterileri saat sırasıyla, her birinde hazır mesaj. Süzgeçten etkilenmez, mesajı göndermez. */
+let yarinGun='',yarinC=null;
+async function yarin(){if(ROL||!$('yarink').open)return;const t=yarinGun=kay(iso(new Date()),1),kimlik=sifre+'|'+kim;yarinC=null;$('yarinl').replaceChildren(el('p','Yarının listesi getiriliyor…'));const c=await iste('liste',{tarih:t});if(t!==yarinGun||kimlik!==sifre+'|'+kim||!$('yarink').open)return;
+ if(!c.tamam){if(c.hata==='sifre'||c.hata==='kilit')cikis();else{const d=el('button','Yeniden Dene');d.type='button';d.onclick=yarin;$('yarinl').replaceChildren(el('p','Yarının listesi yüklenemedi.'),d)}return hata(c)}
+ yarinCiz(c)}
+function yarinCiz(c=yarinC){if(ROL||!c||!$('yarink').open)return;yarinC=c;const t=yarinGun,r=c.liste.filter(randevu),v=r.filter(x=>x.telefon),yok=r.filter(x=>!x.telefon),n=v.filter(acildi).length,ilk=v.find(x=>!acildi(x)),u=el('ul');
+ const od=$('yarinl').contains(document.activeElement)&&document.activeElement.closest('li')?.dataset.y;
+ u.append(...v.map(x=>{const li=el('li',null,acildi(x)?'acildi':''),d=el('div'),w=waHatirlat(x,t,()=>{yarinCiz();if(gun===t)ciz()}),kp=kapaliMi(x.sube,t,c.kapaliGunler||[]),iz=c.liste.some(y=>y.kapali&&anahtar(y)===anahtar(x));li.dataset.y=x.imza;if(x===ilk)w.classList.add('g');
+  d.append(el('b',`${x.saat} ${x.ad||'Adsız'}`),el('small',[x.hizmet,bas(x.usta),x.sube===kim?'':x.sube].filter(Boolean).join(', ')));if(kp||iz)d.append(el('span',kp?'O Gün Kapalı':'Çalışan İzinli','rozet uyari'));li.append(d,w);return li}));
+ const p=[el('p',uz(t),'gunad')];if(v.length)p.push(el('p',n===v.length?`Hepsinin mesajı açıldı (${n}).`:`Mesajı açılan: ${n} / ${v.length}`,'say'),u);else p.push(el('p',r.length?'Telefonu yazılı müşteri yok.':'Yarın için randevu yok.'));
+ if(yok.length)p.push(el('p','Telefonu yazılmamış: '+yok.map(x=>`${x.saat} ${x.ad||'Adsız'}`).join(', ')+'.'));$('yarinl').replaceChildren(...p);
+ if(od)[...u.children].find(x=>x.dataset.y===od)?.querySelector('a').focus({preventScroll:true})}
+if(!ROL){$('yarink').ontoggle=yarin;$('yarinb').onclick=()=>{const k=$('yarink');for(const x of document.querySelectorAll('#is details'))x.open=x===k;k.scrollIntoView();k.querySelector('summary').focus({preventScroll:true})}}
 /* Gelir raporu. Adetler kayıttan gelir, fiyat HIZMETLER listesinden. Fiyatı 0 ya da listede olmayan hizmet tutara girmez, ayrıca yazılır. */
 if(!ROL){let tur='gun',gt=gun,no=0;const tl=x=>x.toLocaleString('tr-TR')+' TL',ucret=h=>HIZMETLER[kim]?.find(x=>x[0]===h)?.[1]||0,ayBas=x=>x.slice(0,8)+'01',aySon=x=>{const d=tar(ayBas(x));d.setMonth(d.getMonth()+1,0);return iso(d)};
  const sinirlar=()=>tur==='gun'?[gt,gt]:tur==='hafta'?[pazartesi(gt),kay(pazartesi(gt),6)]:[ayBas(gt),aySon(gt)];
