@@ -6,17 +6,19 @@
 <title>Yönetim Paneli</title>
 <meta name="claude:search" content="Kuaför ve güzellik salonu yöneticisi için şifreli panel. Bütün şubelerin randevuları, izin günleri, molalar ve usta şifreleri buradan yönetilir.">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="yonetim.webmanifest"><link rel="apple-touch-icon" href="simge-yonetim-192.png"><meta name="theme-color" content="#161514"><meta name="apple-mobile-web-app-title" content="Yönetim">
 <link rel="stylesheet" href="panel.css"></head><body>
 <header><div class="in"><h1 id="ad">Yönetim Paneli</h1><button id="cik" hidden>Çıkış</button></div></header>
 <main class="in">
 <p class="not" id="den" hidden></p>
 <form id="gir"><h2>Giriş</h2><div id="sec" class="s" style="margin:14px 0" hidden><button type="button" data-d="Efebey">Efebey ile Dene</button><button type="button" data-d="Şehrazat Beauty">Şehrazat ile Dene</button></div>
 <div id="sf"><label style="margin:14px 0">Yönetim Şifresi<input id="sifre" type="password" autocomplete="current-password" required></label><button class="g">Giriş Yap</button></div></form>
+<div id="ekran" hidden><button type="button" id="ekranb">Ana Ekrana Ekle</button><p id="ekrany" role="status"></p></div>
 <div id="m" role="status"></div>
 <div id="ic" hidden>
 <div class="gunler"><button id="once" aria-label="Önceki gün">‹</button><div class="gunsec"><span id="guny" aria-hidden="true"></span><input id="gun" type="date" aria-label="Gün"></div><button id="sonra" aria-label="Sonraki gün">›</button><button id="bugun">Bugün</button><button id="yarin">Yarın</button></div>
 <div id="sol">
-<div class="baslik"><h2 id="bas"></h2><button id="haftab" class="ince" hidden>Hafta</button><button id="yazdir" class="ince">Yazdır</button><button id="yenile" class="ince">Yenile</button></div>
+<div class="baslik"><h2 id="bas"></h2><button id="haftab" class="ince" hidden>Hafta</button><button id="gelirb" class="ince" hidden>Gelir</button><button id="yazdir" class="ince">Yazdır</button><button id="yenile" class="ince">Yenile</button></div>
 <div id="hafta" hidden></div>
 <div id="ozet"></div>
 <div id="bosluk" role="group" aria-label="Boş saatler" hidden></div>
@@ -32,6 +34,9 @@
 <label>Hizmet<select id="eh2"></select></label><label id="ehl" hidden>Hizmetin Adı<input id="eh" maxlength="40"></label>
 <div class="iki"><label>Şube<select id="es"></select></label><label>Çalışan<select id="eu"></select></label><label>Saat<input id="et" type="time" required></label><label>Süre<select id="ed"><option value="30">30 dk</option><option value="60">60 dk</option><option value="90">90 dk</option><option value="120">120 dk</option></select></label><label>Ad<input id="ea" required maxlength="40"></label><label>Telefon (İsteğe Bağlı)<input id="ep" type="tel" maxlength="20"></label></div>
 <button class="g">Randevuyu Ekle</button></form></details>
+<details id="gelirk" hidden><summary>Gelir Raporu</summary><div id="gelir"><div class="s" role="group" aria-label="Raporun süresi"><button type="button" data-t="gun">Gün</button><button type="button" data-t="hafta">Hafta</button><button type="button" data-t="ay">Ay</button></div>
+<div class="gnav"><button type="button" id="gonce" aria-label="Önceki">‹</button><b id="gad" aria-live="polite"></b><button type="button" id="gsonra" aria-label="Sonraki">›</button></div><div id="gsonuc"></div>
+<p class="kayitnot">Tutarlar tahmindir. Bugünkü fiyat listesiyle hesaplanır, indirim ve bahşiş girmez.</p></div></details>
 <details><summary>Yemek Molası Ver</summary><form id="mola"><p class="gunu"></p>
 <div class="iki"><label>Şube<select id="ms"></select></label><label>Çalışan<select id="mu"></select></label><label>Başlangıç<input id="mt" type="time" value="13:00" required></label><label>Süre<select id="md"><option value="15">15 dk</option><option value="30">30 dk</option><option value="45">45 dk</option><option value="60" selected>60 dk</option><option value="90">90 dk</option></select></label></div>
 <label>Seçili günden başlayarak kaç gün?<input id="mg" type="number" min="1" max="30" value="1" required></label><button class="g" style="margin-top:12px">Molayı Ekle</button></form></details>
