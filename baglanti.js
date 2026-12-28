@@ -1,6 +1,6 @@
 /* Google Apps Script web uygulamasının /exec adresi. Bütün sayfalar buradan okur.
    Boşken deneme modu: randevular yalnızca bu tarayıcıda tutulur. */
-const KAYIT='';
+const KAYIT='https://script.google.com/macros/s/AKfycbzCQdHtG95ZLwS4SGNx667XsJ6k55EiVygjB2La5nvgakZ1bpAnoitIB2fx2_RiyKE6/exec';
 /* Hizmetlerin tek listesi. Site ve paneller buradan okur. [hizmet, fiyat, dakika, grup]
    Fiyat yazmak istemezseniz 0 bırakın. Grup isteğe bağlıdır, aynı grubun hizmetleri sitede birlikte görünür. */
 const HIZMETLER={
