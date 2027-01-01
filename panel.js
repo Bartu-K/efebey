@@ -196,7 +196,7 @@ function ciz(){
  const od=document.activeElement,oi=od?.closest('#liste [data-i]')?.dataset.i,on=oi&&[...od.closest('li').querySelectorAll('a,button')].indexOf(od);
  const fs=$('fs').value,fu=$('fu').value,q=$('ara').value.trim(),hep=liste.filter(x=>(!fs||x.sube===fs)&&(!fu||x.usta===fu)),l=q?hep.filter(x=>bulunan(x,q)):hep;
  if(!hafta)$('bas').textContent=uz(gun);ozetle(hep);baskiHazirla(hep);
- if(!ROL){const n=!!fs+!!fu;$('suzb').textContent=n?`Süz (${n})`:'Süz';$('gorunum').setAttribute('aria-pressed',gruplu);$('fs').hidden=Object.keys(subeler).length<2;$('yarinb').hidden=gun!==kay(b,1)||!liste.some(x=>randevu(x)&&x.telefon)}
+ if(!ROL){const n=!!fs+!!fu;$('suzb').textContent=n?`Filtre (${n})`:'Filtre';$('gorunum').setAttribute('aria-pressed',gruplu);$('fs').hidden=Object.keys(subeler).length<2;$('yarinb').hidden=gun!==kay(b,1)||!liste.some(x=>randevu(x)&&x.telefon)}
  $('liste').className=!ROL&&gruplu?'gruplu':'';
  if(!l.length){
   if(q)durum(`"${q}" bu günün listesinde yok.`,'Arama yalnızca seçili güne bakar. Başka güne geçersen arama açık kalır.','Aramayı Temizle',()=>{$('ara').value='';ciz();$('ara').focus()});
