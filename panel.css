@@ -76,3 +76,6 @@ main.in{max-width:1320px;padding-top:10px}#gir{max-width:520px;margin:12px auto}
 /* Yarınkileri Hatırlat */
 #yarinb{width:100%;margin:0 0 10px}#yarind{padding:0 16px 16px}#yarind p{margin:4px 0 8px}#yarind .gunad{margin-top:12px;font:500 22px/1.2 Jost,sans-serif}#yarind .say{font-weight:700}
 #yarind ul{list-style:none;margin:0 0 8px;padding:0}#yarind li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}#yarind li div{flex:1 1 130px;min-width:0;overflow-wrap:anywhere}#yarind li small{display:block;font-size:15px}#yarind li .b{flex:none;min-height:44px;font-size:15px}#yarind li.acildi b{font-weight:500}#yarind .g{background:var(--gold);border-color:var(--gold)}
+
+.haftagun{display:flex;flex-wrap:wrap;gap:4px 16px}.haftagun label{display:flex;align-items:center;gap:6px;min-height:40px}.haftagun input{width:20px;height:20px;min-height:0;margin:0}
+#ustalar,#hizmetler,#ustaengel{max-height:none}#ustaengel:empty{padding:0}

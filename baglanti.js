@@ -7,6 +7,8 @@ const HIZMETLER={
  'Efebey':[['Saç Kesimi',400,30],['Sakal Tıraşı',250,30],['Saç ve Sakal',600,60],['Çocuk Tıraşı',300,30],['Cilt Bakımı',500,30],['Damat Tıraşı',2500,90],['Perma',0,90]],
  'Şehrazat Beauty':[['Lazer Epilasyon',0,60,'Lazer ve Vücut'],['Cilt Bakımı',0,60,'Cilt ve Saç'],['Aquapeel',0,60,'Cilt ve Saç'],['Dermapen',0,60,'Cilt ve Saç'],['Leke ve Akne İzi Bakımı',0,60,'Cilt ve Saç'],['Bölgesel İncelme',0,60,'Lazer ve Vücut'],['G8 Masajı',0,30,'Lazer ve Vücut'],['İğnesiz Saç Mezoterapisi',0,30,'Cilt ve Saç'],['İpek Kirpik',0,90,'Kaş ve Kirpik'],['Kirpik Lifting',0,60,'Kaş ve Kirpik'],['Kaş Laminasyonu',0,60,'Kaş ve Kirpik'],['Altın Oran Kaş',0,30,'Kaş ve Kirpik'],['Manikür Pedikür',0,90,'Tırnak'],['Protez Tırnak',0,120,'Tırnak']]
 };
+/* Yukarıdaki liste yalnızca yedektir: gerçek liste yönetim panelinden değiştirilir ve Google'dan gelir. Son gelen liste bu cihazda saklanır. */
+const sonVeri=isletme=>{try{return KAYIT&&JSON.parse(localStorage.getItem('veri|'+isletme))||null}catch{return null}},veriSakla=(isletme,v)=>{try{localStorage.setItem('veri|'+isletme,JSON.stringify(v))}catch{}};
 /* Deneme modunun kayıtları. Google'daki kodla aynı cevapları verir. Saatler ve sınırlar Code.gs AYARLAR ile aynı olmalı, gerçek kayıtta Code.gs geçerlidir. */
 const deneme={
  sinir:{gun:60,sure:120,telefon:3,gunluk:200,adim:30,oneri:6},saat:{'Efebey':{ac:'10:00',kapa:'21:00',kapali:[]},'Şehrazat Beauty':{ac:'10:00',kapa:'20:00',kapali:[]}},

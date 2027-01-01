@@ -350,7 +350,12 @@ const ASIL=Object.fromEntries(B.map(b=>[b.ad,b.ustalar]));
 // Saatleri ve kapalı günleri cevaptan alır. Google'daki kod eskiyse bu alanlar yoktur, AYARLAR geçerli kalır
 const uygula=v=>{const sa=/^\d\d:\d\d$/;eskiKod=!v.saatler;$('ib').hidden=!(v.surum>=8);$('wp').hidden=v.whatsapp!==true;$('ip').textContent=v.surum>=8?'Randevumu Değiştir veya İptal Et':'Randevumu İptal Et'; // değiştirme 8. sürümle geldi
  for(const b of B){const y=v.saatler?.[b.ad];if(y&&sa.test(y.ac)&&sa.test(y.kapa)&&Array.isArray(y.kapali))Object.assign(b,{ac:y.ac,kapa:y.kapa,kapali:y.kapali})}
- if(Array.isArray(v.kapaliGunler))KG=v.kapaliGunler;durumYaz();saatYaz()};
+ if(Array.isArray(v.kapaliGunler))KG=v.kapaliGunler;if(v.veri)veriUygula(v.veri);durumYaz();saatYaz()};
+// Panelden değişen hizmet, fiyat, şube bilgisi ve kampanya. Seçili hizmet adıyla korunur
+let veriSon='';const veriUygula=v=>{const j=JSON.stringify(v);if(j===veriSon||!v.hizmetler?.length)return;veriSon=j;veriSakla('Efebey',v);
+ const secili=S[s.s]?.[0];S.splice(0,S.length,...v.hizmetler);const i=S.findIndex(x=>x[0]===secili);if(i<0){onay.s=false;s.t=''}s.s=Math.max(i,0);
+ for(const b of B){kadro(b,v.ustalar?.[b.ad]);const y=v.bilgi?.[b.ad];if(y)Object.assign(b,{adres:y.adres,telefon:y.telefon,whatsapp:y.whatsapp,ac:y.ac,kapa:y.kapa,kapali:y.kapali})}
+ AYAR.kampanya=v.kampanya||AYAR.kampanya;sayfaKur()};
 async function oku(){
  const n=++sira;dolu=null;son=Date.now();draw(); // önce çiz: gün kapalıysa ilk açık güne geçer
  const b=B[s.b],q={sube:b.ad,tarih:iso(s.d)};let v;
@@ -409,7 +414,7 @@ function git(k,zorla){
  scrollTo({top:scrollY+y-14});
 }
 // Hizmetleri gruplarına ayırır. Düğmedeki numara hizmetin S dizisindeki sırasıdır
-const gruplar=[...new Set(S.map(x=>x[3]))].map(g=>[g,S.map((x,i)=>[x,i]).filter(([x])=>x[3]===g)]);
+let gruplar;const grupla=()=>gruplar=[...new Set(S.map(x=>x[3]))].map(g=>[g,S.map((x,i)=>[x,i]).filter(([x])=>x[3]===g)]);grupla();
 const takvimAc=x=>{$('cal').classList.toggle('acik',x);$('cac').setAttribute('aria-expanded',x);$('cac').textContent=x?'Kapat':'Takvimi Aç'};
 const row=(k,a,off=()=>false)=>$('o-'+k).innerHTML=a.map((x,i)=>`<button type="button" data-k="${k}" data-i="${i}" aria-pressed="${s[k]===(k==='t'?x:i)}" ${off(i)?'disabled':''}>${kac(x)}</button>`).join('');
 function draw(){
@@ -509,7 +514,7 @@ function bilet(v,b,kod){
  dugme('Takvime Ekle','',()=>indir(ics(v,b,kod)));
  if(kod)yaz('Randevunu değiştirmek veya iptal etmek için bu kod ve telefonun gerekir. Kodu sakla.','small');
 }
-const HATA={ara:'Randevun buradan alınamadı. Lütfen şubeyi ara.',kapali:'Bu saat çalışma saatleri dışında. Lütfen başka bir saat seç.',ileri:'En fazla 60 gün sonrasına randevu alınabilir. Daha yakın bir gün seç.',tasindi:'Bu usta az önce şube değiştirdi. Liste yenilendi, yeniden seç.',dolu:'Bu saat az önce alındı. Lütfen başka bir saat seç.',gecmis:'Bu saat geçti. Lütfen başka bir saat seç.',cok:'Bu telefonla en fazla 3 randevu alınabilir. Şubeyi ara.',gecersiz:'Bilgiler kabul edilmedi. Adını ve telefonunu kontrol et.',mesgul:'Sistem yoğun, birazdan yeniden dene.'};
+const HATA={ara:'Randevun buradan alınamadı. Lütfen şubeyi ara.',kapali:'Bu saat çalışma saatleri dışında. Lütfen başka bir saat seç.',ileri:'En fazla 60 gün sonrasına randevu alınabilir. Daha yakın bir gün seç.',tasindi:'Bu usta az önce şube değiştirdi. Liste yenilendi, yeniden seç.',dolu:'Bu saat az önce alındı. Lütfen başka bir saat seç.',gecmis:'Bu saat geçti. Lütfen başka bir saat seç.',cok:'Bu telefonla en fazla 3 randevu alınabilir. Şubeyi ara.',hizmet:'Hizmet listesi az önce değişti. Hizmetini yeniden seç.',gecersiz:'Bilgiler kabul edilmedi. Adını ve telefonunu kontrol et.',mesgul:'Sistem yoğun, birazdan yeniden dene.'};
 $('f').addEventListener('submit',async e=>{e.preventDefault();if(bitti)return $('out').focus();
  const once=iso(s.d);temizle();draw();if(iso(s.d)!==once)oku();
  const tel=cep($('tel').value),h={u:usta().length&&s.u<0?'Önce ustanı seç.':'',t:s.t?'':'Önce bir saat seç.',ad:/\p{L}/u.test($('ad').value)?'':'Adını yaz.',tel:tel?'':'Telefon numaranı kontrol et. Cep numaran 05 ile başlamalı ve 11 haneli olmalı.'};
@@ -535,10 +540,9 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();if(bitti)return $(
 });
 $('note').hidden=!AYAR.taslak;
 // Hiçbir hizmetin fiyatı yazılı değilse satırlarda tekrar edilmez, altta bir kez söylenir
-const fiyatli=S.some(x=>x[1]);
-{const l=gruplar.map(([g,l])=>(g?`<div><h3>${kac(g)}</h3>`:'')+`<ul>${l.map(([x,i])=>`<li><button type="button" data-sec="${i}"><span>${kac(x[0])}<small>${x[2]} dk</small></span>${fiyatli?`<strong>${tl(x[1])}</strong>`:''}</button></li>`).join('')}</ul>`+(g?'</div>':'')).join('');
+const listeYaz=()=>{const fiyatli=S.some(x=>x[1]),l=gruplar.map(([g,l])=>(g?`<div><h3>${kac(g)}</h3>`:'')+`<ul>${l.map(([x,i])=>`<li><button type="button" data-sec="${i}"><span>${kac(x[0])}<small>${x[2]} dk</small></span>${fiyatli?`<strong>${tl(x[1])}</strong>`:''}</button></li>`).join('')}</ul>`+(g?'</div>':'')).join('');
 $('svc').innerHTML=gruplar.length>1?`<div class="gr">${l}</div>`:l;
-const t=B.find(x=>x.telefon)?.telefon;$('fn').hidden=fiyatli;$('fn').innerHTML='Fiyat bilgisi için '+(t?`şubeyi ara: <a href="tel:${t.replace(/[^0-9+]/g,'')}">${kac(t)}</a>`:'şubeye sor.')}
+const t=B.find(x=>x.telefon)?.telefon;$('fn').hidden=fiyatli;$('fn').innerHTML='Fiyat bilgisi için '+(t?`şubeyi ara: <a href="tel:${t.replace(/[^0-9+]/g,'')}">${kac(t)}</a>`:'şubeye sor.')};
 // Şubenin şu anki durumu. Ziyaretçi nerede olursa olsun Türkiye saatine bakılır
 const durum=(x,z=new Date())=>{
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Istanbul',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(z).map(a=>[a.type,a.value]));
@@ -548,7 +552,8 @@ const durum=(x,z=new Date())=>{
  for(let i=acik&&m<dk(x.ac)?0:1;i<=60;i++)if(!kp(i))return[ad,`Açılış: ${['bugün','yarın'][i]||(i<7?G[gn(i).getDay()]:day(gn(i),{day:'numeric',month:'long'}))} ${x.ac}`];
  return[ad,'']};
 const durumYaz=()=>B.forEach((x,i)=>{const e=$('dr'+i),[a,b,c]=durum(x);e.textContent=a+(b?'. '+b:'');e.classList.toggle('acik',!!c)});
-$('br').innerHTML=B.map((x,i)=>`<div><h3>${kac(isim(x))}</h3><p class="dr" id="dr${i}"></p><p>${kac(x.adres||'Adres eklenecek')}<br>Torbalı, İzmir</p><p id="sa${i}"></p><div class="lnk">${x.adres?`<a target="_blank" rel="noopener" href="${kac(x.harita||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Efebey Erkek Kuaför, '+x.adres+', Torbalı, İzmir'))}">Yol Tarifi</a>`:''}${x.telefon?`<a href="tel:${x.telefon.replace(/[^0-9+]/g,'')}">Ara: ${kac(x.telefon)}</a>`:''}${x.whatsapp?`<a target="_blank" rel="noopener" href="https://wa.me/${kac(x.whatsapp)}">WhatsApp</a>`:''}${x.yorum?`<a target="_blank" rel="noopener" href="${kac(x.yorum)}">Google'da Yorum Yaz</a>`:''}</div><button type="button" class="btn r" data-sec="${i}">Bu Şubeden Randevu Al</button></div>`).join('');
+const subeYaz=()=>$('br').innerHTML=B.map((x,i)=>`<div><h3>${kac(isim(x))}</h3><p class="dr" id="dr${i}"></p><p>${kac(x.adres||'Adres eklenecek')}<br>Torbalı, İzmir</p><p id="sa${i}"></p><div class="lnk">${x.adres?`<a target="_blank" rel="noopener" href="${kac(x.harita||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Efebey Erkek Kuaför, '+x.adres+', Torbalı, İzmir'))}">Yol Tarifi</a>`:''}${x.telefon?`<a href="tel:${x.telefon.replace(/[^0-9+]/g,'')}">Ara: ${kac(x.telefon)}</a>`:''}${x.whatsapp?`<a target="_blank" rel="noopener" href="https://wa.me/${kac(x.whatsapp)}">WhatsApp</a>`:''}${x.yorum?`<a target="_blank" rel="noopener" href="${kac(x.yorum)}">Google'da Yorum Yaz</a>`:''}</div><button type="button" class="btn r" data-sec="${i}">Bu Şubeden Randevu Al</button></div>`).join('');
+listeYaz();subeYaz();
 // Şube kartındaki çalışma saati ve arama motorlarına verilen saat, kayıttan yeni saat gelince yenilenir
 let ld;const saatYaz=()=>{B.forEach((x,i)=>$('sa'+i).textContent=`${x.kapali.length?x.kapali.map(g=>G[g]).join(', ')+' kapalı, diğer günler':'Her gün'} ${x.ac} - ${x.kapa}`);ld?.()};
 saatYaz();durumYaz();setInterval(durumYaz,30000);
@@ -562,7 +567,9 @@ e.textContent=JSON.stringify({'@context':'https://schema.org','@graph':B.filter(
 ld();document.head.append(e)}
 if(AYAR.fotograflar.length){$('ph').hidden=false;$('ph').innerHTML=AYAR.fotograflar.map(f=>`<img src="${kac(f)}" alt="Efebey'den bir çalışma" loading="lazy">`).join('')}
 // Kampanya bandı. Taslakta boşken yerini gösterir
-{const k=AYAR.kampanya,m=k.metin&&(!k.bitis||iso(gun(0))<=k.bitis)?k.metin:!k.metin&&AYAR.taslak?'Örnek: Kampanya duyurusu burada görünür':'';$('kmp').hidden=!m;$('kmp').textContent=m}
+const kampanyaYaz=()=>{const k=AYAR.kampanya,m=k.metin&&(!k.bitis||iso(gun(0))<=k.bitis)?k.metin:!k.metin&&AYAR.taslak?'Örnek: Kampanya duyurusu burada görünür':'';$('kmp').hidden=!m;$('kmp').textContent=m};kampanyaYaz();
+// Yeni veri gelince sayfanın listelerini yeniden kurar
+function sayfaKur(){grupla();listeYaz();subeYaz();kampanyaYaz();saatYaz();durumYaz()}
 // Öncesi ve sonrası. Fotoğraf yoksa taslakta küçük bir örnek görünür, yayında bölüm hiç çıkmaz
 {const g=AYAR.galeri;$('galeri').hidden=!g.length&&!AYAR.taslak;
 $('gal').innerHTML=g.length?g.map(x=>Object.fromEntries(Object.entries(x).map(([a,b])=>[a,kac(b)]))).map((x,i)=>`<figure><div class="cmp"><img src="${x.sonra}" alt="Sonrası: ${x.ad}" loading="lazy"><img class="a" src="${x.once}" alt="Öncesi: ${x.ad}" loading="lazy"><i></i><input type="range" id="gx${i}" min="0" max="100" value="50" aria-label="${x.ad}: öncesi ve sonrası arasında kaydır"></div><figcaption>${x.ad}</figcaption></figure>`).join(''):'<div class="ornek"><i></i><p><strong>Örnek Alan</strong><br>İzin veren müşterilerin fotoğrafları buraya gelecek.</p></div>';
@@ -607,5 +614,6 @@ $('fi').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitt
  b.disabled=true;de('İptal ediliyor…');const c=await yolla('iptal',v);b.disabled=false;
  if(!c?.tamam)return kodHata(c);
  e.target.reset();rdKapat();$('out').textContent='';bitti=false;de(`${day(new Date(c.tarih+'T00:00'),uzun)}, saat ${c.saat} randevun iptal edildi. Takvimine eklediysen oradan da sil.`);oku()});
+{const v=sonVeri('Efebey');if(v)veriUygula(v)}
 oku();
 }</script></body></html>
